@@ -162,6 +162,9 @@ const dec=s=>{const k="funworld-e8";const b=atob(s);const u=new Uint8Array(b.len
 const KEYS=dec(DATA.k);
 const ST=DATA.stations, NMAIN=DATA.nMain;
 function fresh(){return {v:1,name:"",started:false,done:{},part:{},drafts:{},hints:{},tries:{},pts:{}};}
+/* ?neu = fresh start on this device (e.g. next class) */
+const NEU=/[?&]neu\b/.test(location.search);
+if(NEU){try{localStorage.removeItem(KEY);}catch(e){} try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}}
 let S=fresh();
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&o.v===1) S=Object.assign(fresh(),o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -324,7 +327,7 @@ function renderCert(){
   document.getElementById("back").onclick=()=>{view="card"; render();};
 }
 /* teacher */
-if(/[?&]teacher\b/.test(location.search)){const b=document.getElementById("tBtn"); b.hidden=false; b.onclick=teacher;}
+if(/[?&](teacher|lehrer)\b/.test(location.search)){const b=document.getElementById("tBtn"); b.hidden=false; b.onclick=teacher;}
 let tOK=false;
 function teacher(){const p=document.createElement("div"); p.className="tpanel"; const close=()=>p.remove();
   if(!tOK){p.innerHTML=`<div class="in"><h3>Teacher mode</h3><div class="row"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric"><button class="btn go" id="ok">Open</button><button class="btn sec" id="x">Close</button></div><div id="m"></div></div>`; document.body.appendChild(p);
@@ -337,6 +340,8 @@ function teacher(){const p=document.createElement("div"); p.className="tpanel"; 
   p.querySelector("#rs").onclick=()=>{p.querySelector("#ra").innerHTML=`<div class="row"><b>Delete all progress on this iPad?</b><button class="btn" id="y">Yes, reset</button></div>`; p.querySelector("#y").onclick=()=>{S=fresh(); try{localStorage.removeItem(KEY);}catch(e){} close(); view="start"; render();};};
 }
 view=S.started?"card":"start"; render();
+if(NEU) toast("🧹 New game – all progress on this iPad was deleted.");
+if(/[?&]lehrer\b/.test(location.search)) teacher();
 </script>
 </body>
 </html>
