@@ -556,6 +556,9 @@ const art = (id, cls="") => `<svg class="cityart ${cls}" viewBox="0 0 160 100" r
 
 /* ================= STATE ================= */
 const KEY = "roadtrip-u1-v1";
+/* ?neu = fresh start on this device (e.g. next class) */
+const NEU=/[?&]neu\b/.test(location.search);
+if(NEU){try{localStorage.removeItem(KEY);}catch(e){} try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}}
 let S = load() || { nick:"", best:{}, rushBest:0 };
 function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null }catch(e){ return null } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
@@ -1174,7 +1177,9 @@ function route(){
 }
 addEventListener("hashchange", route);
 applyTOD(); fxInit(); sndBtn();
+if(/[?&](lehrer|teacher)\b/.test(location.search) && location.hash!=="#board"){ try{history.replaceState(null,"",location.pathname+"#teacher")}catch(e){ location.hash="teacher" } }
 route();
+if(NEU) toast("New trip – all progress on this iPad was deleted.");
 </script>
 
 </body>
