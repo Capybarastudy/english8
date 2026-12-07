@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pen Pal Mission · English 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf6ea;--ink:#1f2a44;--red:#d6402f;--blue:#2457a6;--sky:#dbe8f7;--gold:#e8b526;--green:#2f9e5f;--bad:#c9382b;--line:#e3d9c0;--card:#fffdf7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Fira Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.45}
+h1,h2,h3{font-family:Poppins,"Fira Sans",sans-serif;margin:0}
+.airmail{height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 22px,#fff 22px 36px,var(--blue) 36px 58px,#fff 58px 72px)}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);padding:8px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar .brand{font-family:Poppins;font-weight:800;color:var(--red);margin-right:6px}
+.pill{border:2px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.done::after{content:" ✓";color:var(--green)}.pill.on.done::after{color:#fff}
+.score{margin-left:auto;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 80px}
+.hero{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.hero h1{font-size:38px;line-height:1.1;color:var(--blue)}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:560px}
+
+.stampbox{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stamp{width:96px;height:96px;border:3px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Poppins;font-weight:800;font-size:13px;color:#b9ad8c;text-align:center}
+.stamp.got{border:3px solid var(--red);color:var(--red);transform:rotate(-6deg);background:#fff}
+.stamp .e{font-size:30px}
+.mhead{display:flex;gap:14px;align-items:center;margin:6px 0 4px}
+.mhead .ic{font-size:44px}
+.mhead h2{font-size:28px;color:var(--blue)}
+.story{background:var(--sky);border-radius:14px;padding:12px 16px;margin:8px 0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.card.ok{border-color:var(--green)}
+.card h3{font-size:21px;color:var(--ink)}
+.book{display:inline-block;font-size:13px;font-weight:600;background:var(--gold);color:#4a3600;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.intro{margin:6px 0 10px}
+.q{margin:10px 0}
+.q .qt{font-weight:600;margin-bottom:4px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer;color:var(--ink);text-align:left}
+.opt.sel{border-color:var(--blue);background:var(--sky)}
+.opt.good{border-color:var(--green);background:#e2f5ea}
+.opt.bad{border-color:var(--bad);background:#fbe3e0}
+input.t,textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink)}
+input.t.good{border-color:var(--green);background:#e2f5ea}input.t.bad{border-color:var(--bad);background:#fbe3e0}
+textarea{min-height:170px;resize:vertical}
+.pat{font-family:monospace;letter-spacing:2px;color:var(--blue);font-weight:700;margin-right:6px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--blue);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.hint{background:var(--gold);color:#4a3600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.fb{font-weight:600;margin-top:6px}.fb.g{color:var(--green)}.fb.b{color:var(--bad)}
+.hintbox{background:#fff6d6;border-left:5px solid var(--gold);padding:8px 12px;border-radius:8px;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:2px solid var(--blue);color:var(--blue);background:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.chip.sel{background:var(--blue);color:#fff}
+.chip.used{opacity:.35}
+.zones{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:8px}
+.zone{border:3px dashed var(--line);border-radius:14px;padding:8px;min-height:90px;cursor:pointer;background:#fff}
+.zone b{display:block;margin-bottom:4px}
+.zone .chip{display:block;margin:4px 0;text-align:left;font-weight:500}
+.zone .chip.good{border-color:var(--green);background:#e2f5ea;color:var(--ink)}
+.zone .chip.bad{border-color:var(--bad);background:#fbe3e0;color:var(--ink)}
+.map{display:grid;gap:6px;margin:10px 0;max-width:620px}
+.tile{aspect-ratio:1.25;border:2px solid var(--blue);border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:13px;cursor:pointer;padding:2px}
+.tile.given{background:var(--gold);border-color:#a47d00}
+.tile.good{background:#e2f5ea;border-color:var(--green)}.tile.bad{background:#fbe3e0;border-color:var(--bad)}
+.tile.empty{visibility:hidden}
+.build{border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:46px;background:#fff;margin:6px 0;font-weight:600}
+.build.good{border-color:var(--green);background:#e2f5ea}.build.bad{border-color:var(--bad);background:#fbe3e0}
+.mail{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;line-height:2}
+.seg{cursor:pointer;border-radius:6px;padding:1px 2px}
+.seg.sel{background:#ffe08a}.seg.good{background:#bfe8cf}.seg.bad{background:#f6c3bd}.seg.miss{box-shadow:0 0 0 2px var(--red) inset}
+.roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.role{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px}
+.role h4{margin:0 0 4px;font-family:Poppins}.role small{color:var(--blue);font-weight:600}
+.wc{font-weight:700}.wc.ok{color:var(--green)}
+.check label{display:block;padding:4px 0}
+.cert{display:none;text-align:center;border:6px double var(--red);border-radius:18px;background:#fff;padding:26px;margin:24px 0}
+.cert.show{display:block}
+.cert .medal{font-size:70px}
+.teacher{display:none;background:#fff0f0;border:2px solid var(--red);border-radius:14px;padding:12px;margin:14px 0}
+.teacher.show{display:block}
+.teacher pre{white-space:pre-wrap;font-size:14px}
+.pin{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center}
+.pin.show{display:flex}.pin div{background:#fff;padding:22px;border-radius:14px}
+
+body{background:radial-gradient(circle at 10% 0,#fff 0,#fbf6ea 40%,#f3ead3 100%) fixed}
+.mapwrap{max-width:680px;margin:8px auto 4px;border-radius:24px;box-shadow:0 8px 24px rgba(36,87,166,.18)}
+.mapsvg{width:100%;height:auto;display:block;border-radius:24px}
+.st polygon{transition:filter .15s}
+.st.open polygon{filter:brightness(1.08);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{filter:brightness(1.25)}}
+.st{cursor:pointer}
+.stl{font-family:Poppins,sans-serif;font-weight:700;font-size:17px;fill:#1f2a44;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.cmp{font-family:Poppins;font-weight:800;font-size:15px;fill:#1f2a44}
+.cap{font-family:Poppins;font-weight:800;font-size:18px;fill:#2457a6;letter-spacing:2px}
+.hero{background:linear-gradient(135deg,#2457a6 0%,#3b78c9 55%,#6aa5e8 100%);color:#fff;border:0;padding:30px 26px;box-shadow:0 10px 30px rgba(36,87,166,.35);min-height:260px}
+.hero h1{color:#fff;font-size:46px}.hero h1 span{color:#ffd45e}
+.hero p{font-size:19px}
+.hero .big{display:none}
+.hero svg.sky{position:absolute;right:0;top:0;width:55%;height:100%;opacity:1;pointer-events:none}
+.hero .btn{background:#ffd45e;color:#3a2c00;font-size:20px;padding:13px 26px;box-shadow:0 4px 0 #b98d00}
+.hero .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b98d00}
+.hero>*:not(svg){position:relative;z-index:2}
+.mcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:18px 0}
+.mcard{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;position:relative;text-align:left;font:inherit;color:var(--ink);box-shadow:0 5px 0 var(--line);transition:transform .1s}
+.mcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.mcard .num{position:absolute;top:-14px;left:14px;background:var(--red);color:#fff;font-family:Poppins;font-weight:800;border-radius:999px;padding:2px 14px}
+.mcard .ic{font-size:46px;line-height:1.1}
+.mcard h3{color:var(--blue);margin:4px 0 2px;font-size:20px}
+.mcard .st2{margin-top:8px;font-size:14px;font-weight:600;color:#7a6c47}
+.mcard.got{border-color:var(--green);box-shadow:0 5px 0 #9fd6b6}
+.mcard .stp{position:absolute;right:10px;top:10px;font-family:Poppins;font-weight:800;font-size:12px;color:var(--red);border:3px solid var(--red);border-radius:8px;padding:2px 6px;transform:rotate(8deg);background:#fff}
+.prog{height:12px;border-radius:99px;background:#eadfc3;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#7fd39f);border-radius:99px;transition:width .4s}
+.stepno{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-family:Poppins;font-weight:800;font-size:15px;margin-right:8px;vertical-align:middle}
+.card{box-shadow:0 4px 0 var(--line);border-radius:20px}
+.card.ok{box-shadow:0 4px 0 #9fd6b6}.card.ok .stepno{background:var(--green)}
+.card h3{display:inline}
+.btn{box-shadow:0 3px 0 rgba(0,0,0,.2)}.btn:active{transform:translateY(2px);box-shadow:none}
+.story{background:linear-gradient(90deg,#dbe8f7,#eef5fd);border-left:6px solid var(--blue);border-radius:6px 14px 14px 6px;font-weight:500}
+.opt,.chip{transition:transform .08s}.opt:active,.chip:active{transform:scale(.96)}
+.conf{position:fixed;pointer-events:none;z-index:99;font-size:26px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+@media(max-width:600px){.hero h1{font-size:28px}.hero .big{font-size:56px}body{font-size:17px}}
+@media print{.bar,.btn{display:none}}
+</style>
+</head>
+<body>
+<div class="airmail"></div>
+<div class="bar" id="bar"></div>
+<div class="wrap" id="app"></div>
+<div class="pin" id="pin"><div><b>Teacher PIN</b><br><input class="t" id="pininp" type="password" inputmode="numeric" style="width:160px;margin:8px 0"><br><button class="btn" id="pinok">OK</button></div></div>
+<script>
+const DATA={"salt":"pp8-iowa","missions":[{"id":"m1","num":1,"icon":"✈️","title":"Flyover or landing?","sub":"Meet Madison","stamp":"IOWA","story":"Madison from Iowa is looking for pen pals. Before you write to her, you need to find out where she lives and what her life is really like.","steps":[{"id":"g1","type":"guess","title":"Boarding","book":"Book p. 40, ex. 1","intro":"In her e-mail Madison says that some people call her home “flyover country”. What do you think a flyover state is? Type your team's guess. There is no right or wrong – you will need it again at the end of this mission!","hint":"Think about the word: What do you do with a plane? What does “over” mean?"},{"id":"t1","type":"tiles","title":"Map of the Midwest","book":"Worksheet KV 20 / your book","intro":"Twelve states belong to the Midwest. Tap a state name, then tap its place on the map. Iowa is already there. (The map is simplified.)","hint":"North Dakota and South Dakota are in the north-west. Minnesota is north of Iowa, Missouri is south of it. Kansas is below Nebraska. Michigan and Ohio are in the east.","cols":5,"tiles":[{"id":"ND","r":0,"c":0,"h":"1idfojxmtjd"},{"id":"MN","r":0,"c":1,"h":"am7rpkjo0k"},{"id":"WI","r":0,"c":2,"h":"17m8xwy6ayt"},{"id":"MI","r":0,"c":3,"h":"1qpmsvzx4z9"},{"id":"SD","r":1,"c":0,"h":"8fgdfyddc3"},{"id":"IA","r":1,"c":1,"given":"Iowa"},{"id":"IL","r":1,"c":2,"h":"2c566742r9c"},{"id":"IN","r":1,"c":3,"h":"955g36j49r"},{"id":"OH","r":1,"c":4,"h":"49s8pxeka2"},{"id":"NE","r":2,"c":0,"h":"1jef1oqehf9"},{"id":"MO","r":2,"c":1,"h":"1u8vf5mas6o"},{"id":"KS","r":3,"c":0,"h":"m44gnu9q2m"}],"chips":["Illinois","Indiana","Kansas","Michigan","Minnesota","Missouri","Nebraska","North Dakota","Ohio","South Dakota","Wisconsin"]},{"id":"p1","type":"mc","title":"Madison's pen pal profile","book":"Book p. 40, ex. 2","intro":"Read Madison's e-mail on p. 40. Then complete her profile for the pen pal website.","hint":"Read the first paragraph and the last two paragraphs again. Look for numbers and names.","items":[{"id":"p1a","q":"Age","opts":["12","13","14"],"h":"m5fdyi22on"},{"id":"p1b","q":"Home state","opts":["Illinois","Iowa","Ohio"],"h":"12udln0nu1y"},{"id":"p1c","q":"Family","opts":["an older brother","a younger sister","two older sisters"],"h":"65vwpdqasn"},{"id":"p1d","q":"Hope for the future","opts":["to get her driver's license","to move to a big city","to become a farmer","to visit Germany"],"h":"1vchoioklzf"}]},{"id":"p2","type":"multi","title":"Madison's hobbies","book":"Book p. 40, ex. 2","intro":"Which three hobbies does Madison mention? Tick exactly three.","hint":"Look at the paragraph that starts with “How are you?” and at the paragraph about the lakes.","item":{"id":"p2a","q":"Madison likes …","opts":["swimming","hanging around with friends","horse riding","playing the guitar","skiing","cooking"],"h":"1t9g2u7xn8o"}},{"id":"z1","type":"zones","title":"Stereotype check","book":"Book p. 40, ex. 3","intro":"Madison is fed up with stereotypes about the Midwest. Sort the cards: What do people think – and what does Madison say?","hint":"Read the paragraph that starts with “Do you know where Iowa is?”. Madison first tells you what some people think. Then she gives “the real picture”.","zones":["☁️ What people think","🌽 What Madison says"],"chips":[{"id":"z1a","t":"There is nothing to see except endless fields of corn.","h":"12igh0tnxx6"},{"id":"z1b","t":"Most Americans only see the state from the window of a plane.","h":"202le81422d"},{"id":"z1c","t":"In summer you can swim in the lakes and have a barbecue.","h":"1f5j3g2pf13"},{"id":"z1d","t":"In the night sky you can watch fireflies dance.","h":"287avq8p04f"},{"id":"z1e","t":"There is hardly any public transport.","h":"1g7cmt13a3o"},{"id":"z1f","t":"The nearest supermarket is a 20-minute drive away.","h":"2a53qay08pq"}]},{"id":"w1","type":"type","title":"Word detective","book":"Worksheet KV 21 / Book p. 40","intro":"Find the words in Madison's e-mail. The first letter is given.","hint":"Read the whole sentence and the sentences before and after it. Count the letters!","items":[{"id":"w1a","q":"a vehicle that flies people from one place to another","pat":"p____","h":["igstxk27ja"]},{"id":"w1b","q":"never finishing","pat":"e______","h":["fenu1469du"]},{"id":"w1c","q":"an insect that lights up in the dark at night","pat":"f______","h":["12oaggd1gwn"]},{"id":"w1d","q":"almost nothing, almost never","pat":"h_____","h":["1nkyqmhbsyo"]},{"id":"w1e","q":"the land next to the sea","pat":"c____","h":["12fgks6nyjo"]},{"id":"w1f","q":"to be annoyed because you have had something for too long: to be ___ ___ with sth","pat":"f__ __","h":["10ll6awpl0u"]}]},{"id":"r1","type":"mc","title":"Landing in Iowa","book":"Your guess from Boarding","showGuess":"g1","intro":"Now you know more. Here is your team's guess from the start. Was it right? What is a flyover state?","hint":"Think about what Madison says about people in big cities and the window of a plane.","items":[{"id":"r1a","q":"A flyover state is a state that …","opts":["most people only see from the window of a plane.","has the biggest airports in the USA.","is always windy and cold."],"h":"28nod608khi"}]}]},{"id":"m2","num":2,"icon":"✉️","title":"Dear Madison …","sub":"How to write a great e-mail","stamp":"AIRMAIL","story":"Your first e-mail is ready to go – but a pen pal e-mail is not a school letter! Train your e-mail skills first.","steps":[{"id":"z2","type":"zones","title":"Start, end or too formal?","book":"Book p. 41, ex. 4","intro":"Sort the phrases. Some are good for the start, some for the end. Two phrases are too formal for a pen pal.","hint":"Start = you say hello or give the reason. End = you say goodbye or ask for an answer. Formal = e-mails to a company or a stranger.","zones":["📬 Start","👋 End","🎩 Too formal"],"chips":[{"id":"z2a","t":"How's it going?","h":"1cmm0pjufgm"},{"id":"z2b","t":"I'm writing to tell you …","h":"17rngpqar72"},{"id":"z2c","t":"Thanks for your e-mail.","h":"6qd4db8tc3"},{"id":"z2d","t":"Lots of love!","h":"15rbuqkm6q3"},{"id":"z2e","t":"All the best!","h":"2fa57ihb05b"},{"id":"z2f","t":"Drop me a line sometime.","h":"dssqepr88x"},{"id":"z2g","t":"Take care!","h":"71vtfbvzn1"},{"id":"z2h","t":"Dear Sir or Madam,","h":"21lsh4cvpp"},{"id":"z2i","t":"Yours faithfully,","h":"124lll9n929"}]},{"id":"b2","type":"build","title":"The gift shop","book":"Book p. 41, ex. 5 · Verbs with two objects","intro":"Madison's family gives lots of presents. Tap the words in the right order to build the sentence. You don't need all the words!","hint":"Person first: give sb sth. Thing first: give sth TO sb. The verbs buy, get, make, bake, cook need FOR instead of to.","items":[{"id":"b2a","chips":["Madison","gave","Liam","a baseball","to","for"],"h":["1j1d83wq5f1","o2ktf6ifzt"]},{"id":"b2b","chips":["Aunt Pam","sent","Liam","some money","to","for"],"h":["1dxw1gi57y3","11u53y8jxmr"]},{"id":"b2c","chips":["His grandparents","bought","him","sneakers","to","for"],"h":["25mypvq47pp","3v6j30ny0m"]},{"id":"b2d","chips":["His friends","got","him","a concert ticket","to","for"],"h":["lel6kzf5oj","1rabte2ocej"]},{"id":"b2e","chips":["They","gave","it","him","to","for"],"note":"two pronouns","h":["g5j8ajwjxh"]},{"id":"b2f","chips":["Dad","bought","it","her","to","for"],"note":"two pronouns","h":["2ajdnclayc8"]}]},{"id":"m2c","type":"mc","title":"Which word fits?","book":"Book p. 41, ex. 6","intro":"Choose the right form.","hint":"Is the direct object (the thing) already replaced by a pronoun? Then you need to/for. If not, the person comes first.","items":[{"id":"m2a","q":"Liam showed his friends his new car. – He showed it ___.","opts":["to them","them","for them"],"h":"2lkd6xtohd"},{"id":"m2b","q":"Mum cooked dinner ___.","opts":["to us","for us","us for"],"h":"2cev0lyxzau"},{"id":"m2d","q":"Can you lend ___ your phone?","opts":["to me","for me","me"],"h":"1340ahxidzd"},{"id":"m2e","q":"I'll send the photos ___ tomorrow.","opts":["you","for you","to you"],"h":"4oszww2tyl"}]},{"id":"e2","type":"errors","title":"E-mail detective","book":"Find the mistakes","intro":"Lukas from Bavaria wrote to Madison. His e-mail has six problems: wrong tone, wrong grammar or rude phrases. Tap them! Careful: some parts are fine.","hint":"Look at the greeting, the ending, the order of the objects and the way he asks for an answer.","segs":[{"id":"e2a","t":"Dear Sir or Madam,","h":"yrey2dnnvq"},{"id":"e2n1","t":" "},{"id":"e2b","t":"I'm writing to tell you about myself.","h":"11tg5y300r2"},{"id":"e2n2","t":" "},{"id":"e2c","t":"My name is Lukas and I'm 13.","h":"1entnzn6w0f"},{"id":"e2n3","t":" "},{"id":"e2d1","t":"I"},{"id":"e2d","t":"am live","h":"16uhjb8n03v"},{"id":"e2d2","t":"in a small town in Bavaria."},{"id":"e2n4","t":" "},{"id":"e2e","t":"It's beautiful here, but there are hardly any shops.","h":"28lxml3c4o8"},{"id":"e2n5","t":" "},{"id":"e2f1","t":"For my birthday my uncle"},{"id":"e2f","t":"gave to me","h":"26p6l0i3syi"},{"id":"e2f2","t":"a new bike."},{"id":"e2n6","t":" "},{"id":"e2g1","t":"My mum baked"},{"id":"e2g","t":"a cake me","h":"nfd0qit5o"},{"id":"e2g2","t":"yesterday."},{"id":"e2n7","t":" "},{"id":"e2h","t":"What do you do in your free time?","h":"fryrxgvmmp"},{"id":"e2n8","t":" "},{"id":"e2i","t":"Answer me!","h":"2fhxey55xzs"},{"id":"e2n9","t":" "},{"id":"e2j","t":"Yours faithfully,","h":"1qsxvojzwm"},{"id":"e2n10","t":" Lukas"}]},{"id":"c2","type":"type","title":"Fix it!","book":"Write the correct sentence","intro":"Correct three of Lukas's sentences. Write the whole sentence.","hint":"Remember the rules: person first, or thing first with to/for. And check the verb after “I”.","items":[{"id":"c2a","q":"I am live in a small town in Bavaria.","pat":"","h":["g1ay6r7uln","1wi0111c589"]},{"id":"c2b","q":"For my birthday my uncle gave to me a new bike.","pat":"","h":["21h0ynju0sv","2c05p5yjxsn"]},{"id":"c2c","q":"My mum baked a cake me yesterday.","pat":"","h":["1g61solxyec","2du8229fvu6"]}]},{"id":"l2","type":"multi","title":"The e-mail checklist","book":"Your poster","intro":"Which five things belong in a good personal e-mail? Tick exactly five.","hint":"Think about what Madison did in her e-mail. Look at the way she started, what she told you and how she ended.","item":{"id":"l2a","q":"A good personal e-mail has …","opts":["a friendly greeting","something about yourself","details about your life","questions for the other person","a friendly ending","very formal phrases","only your name","long, complicated sentences"],"h":"skdnkl8kp3"}}]},{"id":"m3","num":3,"icon":"🌎","title":"Ready for take-off","sub":"Mediation and your own e-mail","stamp":"TAKE-OFF","story":"Madison wants to get her driver's license. In Germany it works differently. Help her and a friend to understand each other – then write your own e-mail to Madison!","steps":[{"id":"d3","type":"multi","title":"Driver's license: what is true?","book":"Book p. 42, ex. 7","intro":"Read “Classroom Driver Ed”, the approval form and the Culture box on p. 42. Which three German sentences are correct?","hint":"Look at the numbers: age, length of the course. Then look at who has to sign the form.","item":{"id":"d3a","q":"Das stimmt:","opts":["In Iowa kann man schon mit 14 einen Fahrkurs in der Schule besuchen.","Der Kurs dauert neun Wochen.","Die theoretische und die praktische Prüfung macht man bei einer örtlichen Fahrschule.","Mit 14 darf man in den USA schon allein Auto fahren.","Man braucht keine Unterschrift der Eltern."],"h":"tez995m1vj"}},{"id":"ro","type":"roles","title":"Role play: three people, two languages","book":"Book p. 42, ex. 7b – no screen needed!","intro":"Work in groups of three. Each person gets a role card. Play the conversation for about 3 minutes, then swap roles. Everybody should play the mediator once!","roles":[{"who":"👦 Your friend","lang":"speaks German only","text":"Du verstehst kaum Englisch. Frag auf Deutsch: Stimmt es, dass man in Iowa schon mit 14 anfangen kann, den Führerschein zu machen? Wie ist das bei uns? Und: Brauchen die Amerikaner auch die Unterschrift der Eltern?"},{"who":"👧 Madison","lang":"speaks English only","text":"You don't speak German. Answer in English: You can start a driver ed course at 14. It takes nine weeks. At the end you do a written and a practical test at a driving school. You need a parent's signature. Ask: At what age can you get your driver's license in Germany?"},{"who":"🧑 You – the mediator","lang":"German and English","text":"Say what is important, not every word. Useful: “She asks if …” · “He wants to know …” · “Sie fragt, ob …” · “Man kann …” · “Das heißt …”."}]},{"id":"pl","type":"plan","title":"Mission control: plan your e-mail","book":"Book p. 43, ex. 9","intro":"Make notes for your e-mail to Madison. Short notes are enough!","hint":"Use the phrases from Mission 2 and the help on p. 43: My name is … · I'm from … · The best thing about living in … is …","fields":[{"id":"pl1","label":"How do I start? (greeting)","ph":"Hi Madison, …"},{"id":"pl2","label":"Who am I? Where do I live?","ph":"My name is … I live in …"},{"id":"pl3","label":"One good thing and one bad thing about living there","ph":"The best thing is … but …"},{"id":"pl4","label":"A funny fact or story about me","ph":"Once I …"},{"id":"pl5","label":"Two questions for Madison","ph":"Do you …? What …?"},{"id":"pl6","label":"How do I end?","ph":"Bye for now, …"}]},{"id":"wr","type":"write","title":"Write your e-mail to Madison","book":"Book p. 43, ex. 9 · about 100 words","intro":"Tell Madison about you and your life in Germany. Give information about the place where you live: What are the pros and cons? Ask her questions. Write about 100 words.","phrases":["Hi Madison,","Thanks for your e-mail!","My name is …","I live in …","The best thing about living here is …","On the other hand, …","What do you do …?","Do you have …?","Please write soon!","Bye for now,","Take care!"]},{"id":"fb","type":"feedback","title":"Two stars and a wish","book":"Peer feedback","intro":"Swap devices with a partner. Read your partner's e-mail. Write two things you liked (stars) and one thing to improve (wish). Then swap back.","fields":[{"id":"fb1","label":"⭐ Star 1","ph":"I like that …"},{"id":"fb2","label":"⭐ Star 2","ph":"I like that …"},{"id":"fb3","label":"🌠 Wish","ph":"You could … / Please check …"}]}]}],"bonus":{"id":"bo","title":"Bonus: Teenage rights","sub":"Book p. 43, ex. 8 – optional","intro":"Look at the table “Teenage rights” on p. 43. Answer three quick questions.","hint":"Compare the USA column and the Germany column. Careful: sometimes the USA has a range of ages.","items":[{"id":"bo1","q":"Where can you drive a car alone earlier?","opts":["in the USA (16–18)","in Germany (18)","at the same age"],"h":"1y5fy06xezf"},{"id":"bo2","q":"Where can you choose your religion earlier?","opts":["in the USA (18)","in Germany (14)","at the same age"],"h":"1y24tsj7pc"},{"id":"bo3","q":"How old do you have to be to drink beer in the USA?","opts":["16","18","21"],"h":"21fe0854ov3"}]},"pinH":"1n5dzmc7igp","sol":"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","maxPts":59};
+
+function norm(s){return String(s).toLowerCase().replace(/[\u2019\u2018\u0060]/g,"'").replace(/[.!?,;:]+$/g,"").replace(/\s+/g," ").trim();}
+function cyrb53(str,seed){seed=seed||0;var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+function H(id,ans){return cyrb53(DATA.salt+"|"+id+"|"+norm(ans)).toString(36);}
+
+var KEY="pp8-mission-v1";
+var NEU=/[?&]neu\b/.test(location.search);
+if(NEU){try{localStorage.removeItem(KEY)}catch(e){}try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+var S=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return{v:1,pts:{},tried:{},done:{},hints:{},text:{},stamps:{},cur:"intro"}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(s,r){return(r||document).querySelector(s)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e}
+var TEACHER=/[?&](teacher|lehrer)\b/.test(location.search),TOK=false,PIN="";
+function norm0(s){return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim()}
+function multiKey(a){return a.map(norm0).sort().join("|")}
+function totalPts(){var n=0;for(var k in S.pts)n+=S.pts[k];for(var h in S.hints)n-=1;return Math.max(0,n)}
+function award(id,ok){if(S.tried[id])return;S.tried[id]=1;if(ok)S.pts[id]=1;save();bar()}
+function stepDone(m){return m.steps.every(function(s){return S.done[s.id]})}
+function bar(){var b=$("#bar");b.innerHTML="";b.appendChild(el("span","brand","✉ Pen Pal Mission"));
+ var home=el("button","pill"+(S.cur==="intro"?" on":""),"Start");home.onclick=function(){go("intro")};b.appendChild(home);
+ DATA.missions.forEach(function(m){var p=el("button","pill"+(S.cur===m.id?" on":"")+(stepDone(m)?" done":""),m.icon+" "+m.num);p.onclick=function(){go(m.id)};b.appendChild(p)});
+ var bo=el("button","pill"+(S.cur==="bo"?" on":"")+(S.done.bo?" done":""),"⭐ Bonus");bo.onclick=function(){go("bo")};b.appendChild(bo);
+ b.appendChild(el("span","score","★ "+totalPts()+" / "+DATA.maxPts))}
+function go(id){S.cur=id;save();render();window.scrollTo(0,0)}
+function conf(){var e=["🎉","✉️","⭐","✈️","🌽","🐴"];for(var i=0;i<18;i++){var s=el("span","conf",e[i%e.length]);s.style.left=(Math.random()*95)+"vw";s.style.top="-40px";s.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},2500,s)}}
+function mark(step){var was=S.done[step.id];S.done[step.id]=1;save();bar();if(!was){var m=DATA.missions.filter(function(x){return x.steps.indexOf(step)>=0})[0];if(m&&stepDone(m))conf()}}
+function hintBtn(step,card){var b=el("button","btn hint","💡 Hint (−1 point)");var box=el("div","hintbox");box.style.display="none";box.textContent=step.hint||"";
+ if(S.hints[step.id]){box.style.display="block";b.style.display="none"}
+ b.onclick=function(){S.hints[step.id]=1;save();box.style.display="block";b.style.display="none";bar()};return[b,box]}
+function head(step,card){card.appendChild(el("span","book",step.book||""));card.appendChild(el("br"));if(step.no){card.appendChild(el("span","stepno",step.no))}card.appendChild(el("h3","",step.title));card.appendChild(el("p","intro",step.intro))}
+function fbMsg(card,ok,txt){var f=$(".fb",card);if(!f){f=el("div","fb");card.appendChild(f)}f.className="fb "+(ok?"g":"b");f.textContent=txt}
+function finishCard(step,card,ok){if(ok){card.classList.add("ok");mark(step)}}
+
+var R={};
+R.guess=function(step,card){head(step,card);var t=el("textarea");t.style.minHeight="90px";t.value=S.text[step.id]||"";t.oninput=function(){S.text[step.id]=t.value;save()};card.appendChild(t);
+ var r=el("div","row");var h=hintBtn(step,card);r.appendChild(h[0]);var d=el("button","btn","✓ Saved – next");d.onclick=function(){mark(step);card.classList.add("ok");fbMsg(card,true,"Great – we will check your idea at the end of this mission.")};r.appendChild(d);card.appendChild(r);card.appendChild(h[1]);if(S.done[step.id])card.classList.add("ok")};
+R.mc=function(step,card){head(step,card);var sel={};
+ if(step.showGuess){var g=el("div","hintbox","Your guess at the start: “"+(S.text[step.showGuess]||"(nothing written)")+"”");card.appendChild(g)}
+ var qs=[];step.items.forEach(function(it){var q=el("div","q");q.appendChild(el("div","qt",it.q));var o=el("div","opts");
+  it.opts.forEach(function(op){var b=el("button","opt",op);b.onclick=function(){if(S.done[step.id])return;sel[it.id]=op;[].forEach.call(o.children,function(x){x.classList.remove("sel","bad")});b.classList.add("sel")};o.appendChild(b)});
+  q.appendChild(o);card.appendChild(q);qs.push({it:it,o:o})});
+ var r=el("div","row");var c=el("button","btn","Check");var h=hintBtn(step,card);r.appendChild(c);r.appendChild(h[0]);card.appendChild(r);card.appendChild(h[1]);
+ c.onclick=function(){var all=true,n=0;qs.forEach(function(x){var v=sel[x.it.id];if(v===undefined){all=false;return}var ok=H(x.it.id,v)===x.it.h;award(x.it.id,ok);
+   [].forEach.call(x.o.children,function(b){if(b.textContent===v)b.classList.add(ok?"good":"bad")});if(ok)n++;else all=false});
+  fbMsg(card,all&&n===qs.length,n===qs.length?"✓ All correct!":n+" of "+qs.length+" correct – change the red answers and check again.");finishCard(step,card,n===qs.length)};
+ if(S.done[step.id])card.classList.add("ok")};
+R.multi=function(step,card){head(step,card);var it=step.item,sel=[];card.appendChild(el("div","qt",it.q));var o=el("div","opts");
+ it.opts.forEach(function(op){var b=el("button","opt",op);b.onclick=function(){if(S.done[step.id])return;var i=sel.indexOf(op);if(i<0){sel.push(op);b.classList.add("sel")}else{sel.splice(i,1);b.classList.remove("sel","bad")}};o.appendChild(b)});card.appendChild(o);
+ var r=el("div","row");var c=el("button","btn","Check");var h=hintBtn(step,card);r.appendChild(c);r.appendChild(h[0]);card.appendChild(r);card.appendChild(h[1]);
+ c.onclick=function(){var ok=H(it.id,multiKey(sel))===it.h;award(it.id,ok);[].forEach.call(o.children,function(b){if(b.classList.contains("sel"))b.classList.add(ok?"good":"bad")});
+  fbMsg(card,ok,ok?"✓ Correct!":"Not quite – check your choices again.");finishCard(step,card,ok)};if(S.done[step.id])card.classList.add("ok")};
+R.type=function(step,card){head(step,card);var ins=[];
+ step.items.forEach(function(it){var q=el("div","q");q.appendChild(el("div","qt",it.q));var row=el("div","row");row.style.marginTop="0";if(it.pat){row.appendChild(el("span","pat",it.pat))}var i=el("input","t");i.type="text";i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;row.appendChild(i);q.appendChild(row);card.appendChild(q);ins.push({it:it,i:i})});
+ var r=el("div","row");var c=el("button","btn","Check");var h=hintBtn(step,card);r.appendChild(c);r.appendChild(h[0]);card.appendChild(r);card.appendChild(h[1]);
+ c.onclick=function(){var n=0;ins.forEach(function(x){var ok=x.it.h.indexOf(H(x.it.id,x.i.value))>=0;award(x.it.id,ok);x.i.classList.remove("good","bad");x.i.classList.add(ok?"good":"bad");if(ok)n++});
+  fbMsg(card,n===ins.length,n===ins.length?"✓ All correct!":n+" of "+ins.length+" correct – fix the red ones.");finishCard(step,card,n===ins.length)};if(S.done[step.id])card.classList.add("ok")};
+R.zones=function(step,card){head(step,card);var place={},cur=null;var pool=el("div","chips");var zs=el("div","zones");var zEls=[];
+ step.zones.forEach(function(zn,zi){var z=el("div","zone");z.appendChild(el("b","",zn));z.onclick=function(e){if(cur&&!S.done[step.id]){place[cur]=zi;cur=null;draw()}};zs.appendChild(z);zEls.push(z)});
+ card.appendChild(pool);card.appendChild(zs);var chipEls={};
+ function draw(res){pool.innerHTML="";zEls.forEach(function(z){[].slice.call(z.querySelectorAll(".chip")).forEach(function(c){c.remove()})});
+  step.chips.forEach(function(c){var b=el("button","chip"+(cur===c.id?" sel":""),c.t);b.onclick=function(e){e.stopPropagation();if(S.done[step.id])return;cur=(cur===c.id?null:c.id);if(place[c.id]!==undefined&&cur){delete place[c.id]}draw()};
+   if(res&&res[c.id]!==undefined)b.classList.add(res[c.id]?"good":"bad");
+   if(place[c.id]===undefined)pool.appendChild(b);else zEls[place[c.id]].appendChild(b)})}
+ draw();var r=el("div","row");var c=el("button","btn","Check");var h=hintBtn(step,card);r.appendChild(c);r.appendChild(h[0]);card.appendChild(r);card.appendChild(h[1]);
+ card.insertBefore(el("p","intro","Tap a card, then tap the box where it belongs."),pool);
+ c.onclick=function(){var res={},n=0,all=true;step.chips.forEach(function(ch){if(place[ch.id]===undefined){all=false;return}var ok=H(ch.id,String(place[ch.id]))===ch.h;res[ch.id]=ok;award(ch.id,ok);if(ok)n++;else all=false});
+  draw(res);cur=null;if(!all||n<step.chips.length){fbMsg(card,false,n+" of "+step.chips.length+" correct. Tap a red card and move it.")}else{fbMsg(card,true,"✓ All correct!");finishCard(step,card,true)}
+  // wrong cards back to pool for another try
+  step.chips.forEach(function(ch){if(res[ch.id]===false)delete place[ch.id]});if(!(all&&n===step.chips.length))setTimeout(function(){draw()},1200)};
+ if(S.done[step.id])card.classList.add("ok")};
+var MAP={w:830,h:640,shapes:[
+["ND","-104,49 -97,49 -97,45.9 -104,45.9"],
+["SD","-104,45.9 -97,45.9 -96.5,43.5 -98.5,42.8 -104,43"],
+["NE","-104,43 -98.5,42.8 -96.5,42.6 -95.4,40.1 -102,40 -102,41 -104,41"],
+["KS","-102,40 -95.4,40 -94.6,39.1 -94.6,37 -102,37"],
+["MN","-97,49 -95.2,49 -89.6,48 -92,46.7 -92.3,46.1 -92.8,44.8 -91.2,43.5 -96.5,43.5 -97,45.9"],
+["IA","-96.5,43.5 -91.2,43.5 -90.2,41.8 -91.4,40.4 -95.8,40.4 -96.2,41.5"],
+["MO","-95.8,40.4 -91.4,40.4 -90.2,38.6 -89.2,37 -89.5,36.5 -90.4,36.5 -90.1,36 -94.6,36.5 -94.6,39.1 -95.4,40.1"],
+["WI","-92.8,46.5 -90.4,46.6 -87,45.7 -87.5,44.5 -87.8,43 -87.8,42.5 -90.6,42.5 -91.2,43.5 -92.8,44.8"],
+["IL","-90.6,42.5 -87.8,42.5 -87.5,41.7 -87.5,39.4 -88,38 -89.2,37 -90.2,38.6 -91.4,40.4 -90.2,41.8"],
+["IN","-87.5,41.7 -84.8,41.7 -84.8,39.1 -86.2,38 -88,37.9 -87.5,39.4"],
+["OH","-84.8,41.7 -83.5,41.7 -82.5,41.4 -80.5,42 -80.5,40.6 -81.8,39.2 -82.6,38.5 -84.8,39.1"],
+["MI","-90.4,46.6 -88,47.4 -84.8,46.5 -84.4,45.9 -87,45.7 -87.8,45.6"],
+["MI","-86.5,43.5 -86.2,45 -85,45.7 -83.4,45.2 -83.2,44 -82.5,43 -83.1,42 -83.5,41.7 -86.8,41.8"]
+],lakes:["-92.1,46.8 -88,47.5 -84.8,46.6 -84.8,46.2 -87.8,46 -90.4,46.8"]};
+function proj(p){var a=p.split(",");return[((+a[0]+104.5)*34).toFixed(1),((49.5-(+a[1]))*46).toFixed(1)]}
+function pts(s){return s.split(" ").map(function(p){return proj(p).join(",")}).join(" ")}
+var SVGNS="http://www.w3.org/2000/svg";
+function sv(t,at){var e=document.createElementNS(SVGNS,t);for(var k in at)e.setAttribute(k,at[k]);return e}
+R.tiles=function(step,card){head(step,card);var place=(S.done[step.id]&&S.text[step.id])?JSON.parse(S.text[step.id]):{},cur=null;var pool=el("div","chips");card.appendChild(pool);
+ var hmap={};step.tiles.forEach(function(t){hmap[t.id]=t});var ids=[];
+ var wrap=el("div","mapwrap");var svg=sv("svg",{viewBox:"-25 -25 "+(MAP.w+50)+" "+(MAP.h+50),"class":"mapsvg"});
+ svg.appendChild(sv("rect",{x:-25,y:-25,width:MAP.w+50,height:MAP.h+50,rx:24,fill:"#cfe3f6"}));
+ for(var i=0;i<14;i++){svg.appendChild(sv("circle",{cx:60+i*57,cy:(i%2?600:30),r:2,fill:"#fff",opacity:.7}))}
+ var cols={ND:"#f6c177",SD:"#f2a65a",NE:"#e8d37a",KS:"#f4b8a1",MN:"#a7d5b0",WI:"#8fc8c0",MI:"#b4c6ee",IA:"#e8b526",MO:"#d5b3e0",IL:"#f0a6b8",IN:"#9fd0e8",OH:"#c9d98a"};
+ var gs={};
+ MAP.shapes.forEach(function(s,ix){var id=s[0];var g=sv("g",{"class":"st","data-id":id});var p=sv("polygon",{points:pts(s[1]),fill:cols[id],stroke:"#fff","stroke-width":3,"stroke-linejoin":"round"});g.appendChild(p);
+  var xs=0,ys=0,n=0;s[1].split(" ").forEach(function(q){var a=proj(q);xs+=+a[0];ys+=+a[1];n++});var cx=xs/n,cy=ys/n;if(id==="MI"&&ix===11){cx+=-10;cy+=8}if(id==="MI"&&ix===12){cy+=6;cx+=4}if(id==="MN"){cx-=36;cy+=22}if(id==="WI"){cx+=4;cy+=10}
+  var tx=sv("text",{x:cx,y:cy,"text-anchor":"middle","class":"stl"});g.appendChild(tx);
+  (gs[id]=gs[id]||[]).push({g:g,p:p,tx:tx,main:!(id==="MI"&&ix===11)});svg.appendChild(g);
+  g.onclick=function(){if(S.done[step.id])return;if(id==="IA")return;if(cur){place[id]=cur;cur=null;draw()}else if(place[id]){delete place[id];draw()}}});
+ wrap.appendChild(svg);card.appendChild(wrap);
+ var comp=sv("g",{transform:"translate(740,540)"});comp.appendChild(sv("circle",{r:36,fill:"#fff",opacity:.85}));var nn=sv("text",{y:-12,"text-anchor":"middle","class":"cmp"});nn.textContent="N";comp.appendChild(nn);comp.appendChild(sv("path",{d:"M0,-8 L8,16 L0,10 L-8,16 Z",fill:"#d6402f"}));svg.appendChild(comp);
+ var cap=sv("text",{x:24,y:600,"class":"cap"});cap.textContent="THE MIDWEST · 12 states";svg.appendChild(cap);
+ function draw(res){pool.innerHTML="";var used={};for(var k in place)used[place[k]]=1;
+  step.chips.forEach(function(ch){if(!used[ch]){var b=el("button","chip"+(cur===ch?" sel":""),ch);b.onclick=function(){if(S.done[step.id])return;cur=(cur===ch?null:ch);draw()};pool.appendChild(b)}});
+  for(var id in gs)gs[id].forEach(function(o){var name=id==="IA"?"Iowa":place[id];o.tx.textContent=o.main?(name||"?"):"";o.p.classList.remove("good","bad");o.g.classList.toggle("open",!name&&!!cur);
+   if(res&&res[id]!==undefined)o.p.setAttribute("stroke",res[id]?"#2f9e5f":"#c9382b");else o.p.setAttribute("stroke","#fff");o.p.setAttribute("stroke-width",res&&res[id]!==undefined?6:3)})}
+ draw();var r=el("div","row");var c=el("button","btn","Check");var h=hintBtn(step,card);r.appendChild(c);r.appendChild(h[0]);card.appendChild(r);card.appendChild(h[1]);
+ c.onclick=function(){var res={},n=0,tot=0;step.tiles.forEach(function(t){if(t.given)return;tot++;if(!place[t.id])return;var ok=H(t.id,place[t.id])===t.h;res[t.id]=ok;award(t.id,ok);if(ok)n++});
+  draw(res);fbMsg(card,n===tot,n===tot?"✓ The whole Midwest is on the map!":n+" of "+tot+" correct. Red borders are wrong – tap that state to take the name back.");if(n===tot){S.text[step.id]=JSON.stringify(place);save()}finishCard(step,card,n===tot);
+  step.tiles.forEach(function(t){if(res[t.id]===false)delete place[t.id]});if(n<tot)setTimeout(function(){draw()},1800)};if(S.done[step.id])card.classList.add("ok")};
+R.build=function(step,card){head(step,card);var all=[];
+ step.items.forEach(function(it,ix){var wrap=el("div","q");if(it.note)wrap.appendChild(el("div","qt","("+it.note+")"));var out=el("div","build");var pool=el("div","chips");var seq=[];
+  function draw(){out.textContent=seq.map(function(i){return it.chips[i]}).join(" ");pool.innerHTML="";it.chips.forEach(function(ch,i){var b=el("button","chip"+(seq.indexOf(i)>=0?" used":""),ch);b.onclick=function(){if(S.done[step.id]||seq.indexOf(i)>=0)return;seq.push(i);out.classList.remove("good","bad");draw()};pool.appendChild(b)})}
+  draw();var u=el("button","btn sec","↶ Undo");u.onclick=function(){if(S.done[step.id])return;seq.pop();out.classList.remove("good","bad");draw()};
+  wrap.appendChild(out);wrap.appendChild(pool);wrap.appendChild(u);card.appendChild(wrap);all.push({it:it,out:out,get:function(){return seq.map(function(i){return it.chips[i]}).join(" ")}})});
+ var r=el("div","row");var c=el("button","btn","Check");var h=hintBtn(step,card);r.appendChild(c);r.appendChild(h[0]);card.appendChild(r);card.appendChild(h[1]);
+ c.onclick=function(){var n=0;all.forEach(function(x){var ok=x.it.h.indexOf(H(x.it.id,x.get()))>=0;award(x.it.id,ok);x.out.classList.remove("good","bad");x.out.classList.add(ok?"good":"bad");if(ok)n++});
+  fbMsg(card,n===all.length,n===all.length?"✓ All sentences are correct!":n+" of "+all.length+" correct. Undo the red ones and try again.");finishCard(step,card,n===all.length)};if(S.done[step.id])card.classList.add("ok")};
+R.errors=function(step,card){head(step,card);var mail=el("div","mail");var sel={};var els=[];
+ step.segs.forEach(function(g){var s=el("span",g.h?"seg":"",g.t+" ");if(g.h){s.onclick=function(){if(S.done[step.id])return;sel[g.id]=!sel[g.id];s.classList.toggle("sel",!!sel[g.id]);s.classList.remove("bad","good")};els.push({g:g,s:s})}mail.appendChild(s)});card.appendChild(mail);
+ var r=el("div","row");var c=el("button","btn","Check");var h=hintBtn(step,card);r.appendChild(c);r.appendChild(h[0]);card.appendChild(r);card.appendChild(h[1]);
+ c.onclick=function(){var good=0,bad=0,tot=0;els.forEach(function(x){var isErr=H(x.g.id,"1")===x.g.h;if(isErr)tot++;x.s.classList.remove("good","bad","sel");
+   if(sel[x.g.id]){x.s.classList.add(isErr?"good":"bad");if(isErr){good++;award(x.g.id,true)}else bad++}else if(isErr){award(x.g.id,false)}});
+  var done=good===tot&&bad===0;fbMsg(card,done,done?"✓ You found all "+tot+" problems!":"Found "+good+" of "+tot+(bad?" – "+bad+" red part(s) are actually fine.":" – keep looking!"));
+  if(!done){setTimeout(function(){els.forEach(function(x){x.s.classList.remove("good","bad");if(sel[x.g.id]){if(H(x.g.id,"1")!==x.g.h){sel[x.g.id]=false}else x.s.classList.add("sel")}})},1400)}finishCard(step,card,done)};if(S.done[step.id])card.classList.add("ok")};
+R.roles=function(step,card){head(step,card);var g=el("div","roles");step.roles.forEach(function(r){var d=el("div","role");d.appendChild(el("h4","",r.who));d.appendChild(el("small","",r.lang));d.appendChild(el("p","",r.text));g.appendChild(d)});card.appendChild(g);
+ var r=el("div","row");var d=el("button","btn","✓ We played all three roles");d.onclick=function(){mark(step);card.classList.add("ok")};r.appendChild(d);card.appendChild(r);if(S.done[step.id])card.classList.add("ok")};
+function fields(step,card){step.fields.forEach(function(f){var q=el("div","q");q.appendChild(el("div","qt",f.label));var t=el("textarea");t.style.minHeight="60px";t.placeholder=f.ph;t.value=S.text[f.id]||"";t.oninput=function(){S.text[f.id]=t.value;save()};q.appendChild(t);card.appendChild(q)});
+ var r=el("div","row");var d=el("button","btn","✓ Done");d.onclick=function(){mark(step);card.classList.add("ok")};r.appendChild(d);card.appendChild(r);if(S.done[step.id])card.classList.add("ok")}
+R.plan=function(step,card){head(step,card);fields(step,card)};
+R.feedback=function(step,card){head(step,card);fields(step,card)};
+R.write=function(step,card){head(step,card);var t=el("textarea");t.value=S.text[step.id]||"";var wc=el("div","wc");
+ function upd(){var n=(t.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" words (aim: about 100)";wc.className="wc"+(n>=80&&n<=130?" ok":"")}
+ t.oninput=function(){S.text[step.id]=t.value;save();upd()};upd();
+ var ph=el("div","chips");step.phrases.forEach(function(p){var b=el("button","chip",p);b.onclick=function(){t.value+=(t.value&&!/\s$/.test(t.value)?" ":"")+p+" ";t.oninput();t.focus()};ph.appendChild(b)});
+ card.appendChild(el("div","qt","Phrase bank (tap to add):"));card.appendChild(ph);card.appendChild(t);card.appendChild(wc);
+ var ck=el("div","check");card.appendChild(el("div","qt","Check your e-mail:"));
+ ["Greeting and friendly ending","Information about me and where I live (pros and cons)","At least two questions for Madison","At least one sentence with two objects (e.g. “My mum bought me a bike.”)","About 100 words, no formal phrases"].forEach(function(x,i){var l=el("label");var c=document.createElement("input");c.type="checkbox";c.checked=!!S.text[step.id+"c"+i];c.onchange=function(){S.text[step.id+"c"+i]=c.checked?1:0;save()};l.appendChild(c);l.appendChild(document.createTextNode(" "+x));ck.appendChild(l)});card.appendChild(ck);
+ var r=el("div","row");var cp=el("button","btn sec","📋 Copy text");cp.onclick=function(){try{navigator.clipboard.writeText(t.value);cp.textContent="✓ Copied"}catch(e){t.select()}};r.appendChild(cp);
+ var d=el("button","btn","✓ My e-mail is finished");d.onclick=function(){mark(step);card.classList.add("ok")};r.appendChild(d);card.appendChild(r);
+ card.appendChild(el("p","intro","Your text stays on this device. Show it to your teacher or send it from your own e-mail app."));if(S.done[step.id])card.classList.add("ok")};
+
+function renderIntro(a){var h=el("div","hero");
+ h.insertAdjacentHTML("beforeend",'<svg class="sky" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice"><g fill="#fff" opacity=".9"><ellipse cx="300" cy="60" rx="60" ry="22"/><ellipse cx="340" cy="75" rx="50" ry="18"/><ellipse cx="120" cy="230" rx="70" ry="22"/><ellipse cx="170" cy="245" rx="50" ry="16"/></g><path d="M20 260 Q160 120 330 150" stroke="#fff" stroke-width="3" stroke-dasharray="3 10" fill="none" stroke-linecap="round"/><g transform="translate(300,130) rotate(-12)"><path d="M0 0 L70 14 L0 28 L12 14 Z" fill="#fff"/><path d="M20 14 L45 -22 L55 -22 L42 14 Z" fill="#dbe8f7"/><path d="M20 14 L45 50 L55 50 L42 14 Z" fill="#dbe8f7"/><path d="M0 4 L14 14 L0 24" fill="#d6402f"/></g><g transform="translate(230,200) rotate(8)"><rect width="110" height="72" rx="8" fill="#fffdf7"/><path d="M0 0 L55 42 L110 0" fill="none" stroke="#d6402f" stroke-width="4"/><rect x="4" y="4" width="102" height="64" rx="6" fill="none" stroke="#2457a6" stroke-width="3" stroke-dasharray="14 8"/><rect x="78" y="10" width="24" height="28" rx="2" fill="#ffd45e" stroke="#b98d00"/><text x="90" y="30" font-size="16" text-anchor="middle">🌽</text></g></svg>');
+ var t=el("h1");t.innerHTML="Pen Pal <span>Mission</span>";h.appendChild(t);
+ h.appendChild(el("p","","Madison from Iowa is looking for pen pals. Find out about her life, learn how to write a great personal e-mail and send your own to the USA!"));
+ var bt=el("button","btn","Start Mission 1 →");bt.onclick=function(){go("m1")};h.appendChild(bt);a.appendChild(h);
+ var mc=el("div","mcards");DATA.missions.forEach(function(m){var d=stepDone(m);var c=el("button","mcard"+(d?" got":""));c.appendChild(el("span","num","Mission "+m.num));if(d||S.stamps[m.id])c.appendChild(el("span","stp",m.stamp));c.appendChild(el("div","ic",m.icon));c.appendChild(el("h3","",m.title));c.appendChild(el("div","",m.sub));
+  var n=m.steps.filter(function(s){return S.done[s.id]}).length;c.appendChild(el("div","st2",n+" / "+m.steps.length+" steps done"));c.onclick=function(){go(m.id)};mc.appendChild(c)});a.appendChild(mc);
+ var rl=el("div","story","How it works: Tap, sort and type. Wrong? Try again – no pressure. A hint costs one point. Finish all three missions to get your certificate. Your answers stay on this device.");a.appendChild(rl);
+ certificate(a)}
+function certificate(a){var allDone=DATA.missions.every(stepDone);var c=el("div","cert"+(allDone?" show":""));var p=totalPts()/DATA.maxPts;var med=p>=.9?"🥇":p>=.7?"🥈":"🥉";var nm=p>=.9?"GOLD":p>=.7?"SILVER":"BRONZE";
+ c.appendChild(el("div","medal",med));c.appendChild(el("h2","","Pen Pal Pilot – "+nm));c.appendChild(el("p","","You finished all three missions with "+totalPts()+" of "+DATA.maxPts+" points. Time to send that e-mail!"));a.appendChild(c)}
+function renderMission(a,m){var hd=el("div","mhead");hd.appendChild(el("div","ic",m.icon));var d=el("div");d.appendChild(el("h2","","Mission "+m.num+": "+m.title));d.appendChild(el("div","",m.sub));hd.appendChild(d);a.appendChild(hd);
+ a.appendChild(el("div","story",m.story));
+ var pr=el("div","prog");var pi=el("i");pi.style.width=Math.round(100*m.steps.filter(function(s){return S.done[s.id]}).length/m.steps.length)+"%";pr.appendChild(pi);a.appendChild(pr);
+ m.steps.forEach(function(s,i){s.no=String(i+1);var c=el("div","card");(R[s.type]||function(){})(s,c);a.appendChild(c)});
+ if(stepDone(m)){var s=el("div","card ok");s.appendChild(el("h3","","🎉 Mission "+m.num+" complete – stamp "+m.stamp+"!"));var nx=m.num<3?"m"+(m.num+1):"intro";var b=el("button","btn",m.num<3?"Next mission →":"See my certificate →");b.onclick=function(){go(nx)};s.appendChild(b);a.appendChild(s)}}
+function renderBonus(a){var b=DATA.bonus;a.appendChild(el("h2","","⭐ "+b.title));a.appendChild(el("p","",b.sub));var step={id:"bo",title:b.title,intro:b.intro,hint:b.hint,book:"Book p. 43, ex. 8",items:b.items,type:"mc"};var c=el("div","card");R.mc(step,c);a.appendChild(c)}
+function renderTeacher(a){var t=el("div","teacher"+(TOK?" show":""));t.appendChild(el("h3","","👩‍🏫 Teacher mode"));
+ var pre=el("pre");try{var k=PIN+DATA.salt;var raw=atob(DATA.sol);var out="";var bytes=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)^k.charCodeAt(i%k.length);out=new TextDecoder().decode(bytes);var o=JSON.parse(out);var tx="";for(var key in o){tx+="== "+key+" ==\n";o[key].forEach(function(s){tx+="· "+s.title+"\n";s.lines.forEach(function(l){tx+="    "+l+"\n"})})}pre.textContent=tx}catch(e){pre.textContent="(PIN not valid)"}
+ t.appendChild(pre);var r=el("div","row");DATA.missions.forEach(function(m){var b=el("button","btn sec","Stamp "+m.stamp);b.onclick=function(){S.stamps[m.id]=1;save();render()};r.appendChild(b)});
+ var rs=el("button","btn sec","Reset this device");rs.onclick=function(){if(confirm("Delete all progress on this device?")){localStorage.removeItem(KEY);S=load();render()}};r.appendChild(rs);t.appendChild(r);a.appendChild(t)}
+function render(){var a=$("#app");a.innerHTML="";bar();
+ if(S.cur==="intro")renderIntro(a);else if(S.cur==="bo")renderBonus(a);else{var m=DATA.missions.filter(function(x){return x.id===S.cur})[0]||DATA.missions[0];renderMission(a,m)}
+ if(TEACHER)renderTeacher(a)}
+if(TEACHER){var p=$("#pin");p.classList.add("show");$("#pinok").onclick=function(){var v=$("#pininp").value;if(H("pin",v)===DATA.pinH){TOK=true;PIN=v;p.classList.remove("show");render()}else $("#pininp").value=""}}
+render();
+</script>
+</body>
+</html>
