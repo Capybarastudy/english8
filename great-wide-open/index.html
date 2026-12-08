@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Into the Great Wide Open</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+/* Layout: a hiking trail across a wilderness map. Trail markers are the stations, a hiker walks from stop to stop, a ranger badge counts the trail points. */
+:root{
+  --sky:#cfe8f4; --sky2:#f6e7c8; --paper:#fffdf7; --card:#ffffff; --ink:#1f2a24; --muted:#5d6b63; --hair:#d6ddd5;
+  --forest:#2f6b4f; --forest-2:#24553e; --pine:#3e8a5c; --meadow:#a9cc7a; --field:#d9c27a; --lake:#5aa7cf; --ice:#e6f4fb;
+  --sunset:#e8833a; --sun:#f4b63f; --berry:#b3315a; --plum:#6a4fa0; --sky-deep:#2f6db5;
+  --good:#1f8a4c; --good-bg:#e3f5e9; --bad:#c0392b; --bad-bg:#fbe7e4; --hint-bg:#fff3d6;
+  --gold:#c89211; --silver:#7d8a94; --bronze:#a8642c;
+  --f-head:"Fredoka","Trebuchet MS",Arial,sans-serif; --f-body:"Nunito","Segoe UI",Verdana,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 520px,var(--paper) 900px);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-head);margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-family:var(--f-head);font-weight:600;font-size:18px;background:var(--forest);color:#fff;box-shadow:0 4px 0 var(--forest-2);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--forest-2)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--hair);border:2px solid var(--hair)}
+.btn.orange{background:var(--sunset);box-shadow:0 4px 0 #b9611f}
+.btn.small{padding:8px 16px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 8px 24px rgba(47,107,79,.10);border:1px solid var(--hair)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+input[type=text]{font:inherit;font-size:19px;padding:10px 14px;border-radius:12px;border:2px solid var(--hair);background:#fff;color:var(--ink);min-width:0}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.85);border:1px solid var(--hair);border-radius:999px;padding:8px 12px 8px 8px;backdrop-filter:blur(6px)}
+.badge{display:flex;align-items:center;gap:10px}
+.badge svg{flex:none}
+.badge .pts{font-family:var(--f-head);font-weight:700;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.badge small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.letters{display:flex;gap:5px;margin-left:auto}
+.tile{width:30px;height:34px;border-radius:7px;background:#eef2ec;border:2px dashed #c7d1c6;display:flex;align-items:center;justify-content:center;font-family:var(--f-head);font-weight:700;font-size:18px;color:var(--forest)}
+.tile.on{background:var(--sun);border:2px solid #d79a1c;color:#4a3200}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--hair);background:#fff;display:flex;align-items:center;justify-content:center}
+
+/* start */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.sign{background:#7a5233;color:#fff7e6;border-radius:18px;padding:22px 26px;position:relative;box-shadow:inset 0 0 0 4px #5e3d24,0 8px 20px rgba(0,0,0,.15)}
+.sign:before,.sign:after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#3b2615;transform:translateY(-50%)}
+.sign:before{left:12px}.sign:after{right:12px}
+.sign .eb{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#ffd98a}
+.sign h1{font-size:clamp(34px,6vw,56px);font-weight:700;margin:6px 0 8px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.rules{grid-template-columns:1fr}}
+.rule{background:#f5f8f1;border-radius:14px;padding:12px 14px}
+.rule b{font-family:var(--f-head);font-size:22px;color:var(--forest);display:block}
+
+/* map */
+.mapcard{padding:0;overflow:hidden}
+.map{display:block;width:100%;height:auto}
+.mk{cursor:pointer}
+.mk.locked{cursor:not-allowed}
+.mk .disc{transition:transform .15s;transform-box:fill-box;transform-origin:center}
+.mk:not(.locked):hover .disc{transform:scale(1.1)}
+.mk text{font-family:var(--f-head);font-weight:700}
+.lbl{font-family:var(--f-head);font-weight:600;font-size:16px;fill:#1f2a24;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.sublbl{font-family:var(--f-body);font-size:12.5px;fill:#3a4a40;paint-order:stroke;stroke:#fff;stroke-width:4px}
+@media (prefers-reduced-motion:no-preference){
+  .pulse{animation:pulse 1.6s ease-out infinite}
+  @keyframes pulse{0%{r:26;opacity:.9}100%{r:42;opacity:0}}
+  .cloud{animation:drift linear infinite}
+  @keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(1160px)}}
+  .ff{animation:blink 1.1s ease-in-out infinite alternate}
+  @keyframes blink{from{opacity:.25}to{opacity:1}}
+  .peek{animation:peek .5s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes peek{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}to{transform:rotate(-8deg);opacity:1}}
+}
+.stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.stop{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--hair);border-radius:16px;padding:10px 12px;color:var(--ink)}
+.stop[disabled]{opacity:.5;cursor:not-allowed}
+.stop .n{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-head);font-weight:700}
+.stop .t{font-family:var(--f-head);font-weight:600;font-size:16px;line-height:1.15}
+.stop .s{font-size:13px;color:var(--muted)}
+.stop .sc{margin-left:auto;font-weight:800;font-size:13px;color:var(--muted);white-space:nowrap}
+.bonusrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.bonus{border:2px dashed var(--sunset);background:#fff7ef;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;text-align:left;color:var(--ink)}
+.bonus[disabled]{opacity:.5;cursor:not-allowed}
+.bonus b{font-family:var(--f-head);font-size:18px;color:#a3531a}
+
+/* station */
+.shead{border-radius:22px;color:#fff;padding:18px 22px;display:flex;gap:16px;align-items:center;position:relative;overflow:hidden}
+.shead .num{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--f-head);font-weight:700;font-size:26px;flex:none}
+.shead .eb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.9}
+.shead h2{font-size:clamp(24px,4vw,34px);font-weight:700}
+.shead .art{margin-left:auto;flex:none}
+.shead .art svg{height:74px;width:auto}
+@media (max-width:560px){.shead .art{display:none}}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .bub{background:#fff;border:2px solid var(--hair);border-radius:18px;padding:12px 16px;flex:1;position:relative}
+.guide .bub:before{content:"";position:absolute;left:-10px;top:22px;border:8px solid transparent;border-right-color:var(--hair);border-left:0}
+.part h3{font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.part h3 .pp{margin-left:auto;font-family:var(--f-body);font-size:14px;font-weight:800;color:var(--muted)}
+.inst{color:var(--muted);margin:4px 0 12px}
+.items{display:flex;flex-direction:column;gap:12px}
+.item{border:2px solid transparent;border-radius:14px;padding:8px 10px;background:#f7f9f5}
+.item.ok{border-color:var(--good);background:var(--good-bg)}
+.item.no{border-color:var(--bad);background:var(--bad-bg)}
+.q{font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{border:2px solid var(--hair);background:#fff;border-radius:999px;padding:7px 16px;font-size:17px;color:var(--ink)}
+.opt.sel{border-color:var(--sky-deep);background:#e6f0fb;font-weight:700}
+.item.ok .opt.sel{border-color:var(--good);background:#fff}
+.gap{font:inherit;font-size:18px;padding:4px 10px;border:0;border-bottom:2.5px solid var(--ink);border-radius:6px 6px 0 0;background:#fff;width:190px;max-width:100%}
+.mark{font-weight:800;margin-left:6px}
+.mark.ok{color:var(--good)} .mark.no{color:var(--bad)}
+.sol{font-size:14px;color:var(--plum);font-weight:700;margin-top:4px}
+.hint{background:var(--hint-bg);border:2px solid #f0cf7c;border-radius:12px;padding:10px 14px;margin-top:10px}
+.msg{font-weight:700;margin-top:10px}
+.msg.ok{color:var(--good)} .msg.no{color:var(--bad)}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.mbtn{border:2px solid var(--hair);background:#fff;border-radius:14px;padding:10px 12px;text-align:left;font-size:16.5px;color:var(--ink);min-height:48px;position:relative}
+.mbtn.sel{border-color:var(--sky-deep);box-shadow:0 0 0 3px #cfe0f6}
+.mbtn .tag{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.mbtn.ok{border-color:var(--good);background:var(--good-bg)} .mbtn.no{border-color:var(--bad);background:var(--bad-bg)}
+/* order */
+.answer{min-height:52px;border:2px dashed #b9c6b8;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wt{border:2px solid #c9b48a;background:#fff7e6;border-radius:10px;padding:6px 12px;font-size:17px;font-weight:700;color:#5a3d12}
+.answer .wt{background:#e9f3ff;border-color:#9ebbe0;color:#1f3e66}
+/* sort */
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.bucket{border:2px solid var(--hair);border-radius:16px;background:#fff;min-height:120px;padding:8px}
+.bucket .bh{border:0;width:100%;border-radius:10px;padding:8px;font-family:var(--f-head);font-weight:700;font-size:18px;color:#fff}
+.bucket .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:2px solid var(--hair);background:#f4f6f2;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--ink)}
+.chip.sel{border-color:var(--sky-deep);background:#e6f0fb}
+.chip.ok{border-color:var(--good);background:var(--good-bg)} .chip.no{border-color:var(--bad);background:var(--bad-bg)}
+.sign-text{background:#fff8ea;border:3px solid #7a5233;border-radius:14px;padding:14px 18px;font-size:16.5px;line-height:1.6}
+.sign-text h4{font-family:var(--f-head);color:#7a5233;font-size:20px;margin:0 0 6px}
+.sign-text p{margin:0 0 8px}
+/* stamp + certificate */
+.stamp{width:120px;height:120px;border-radius:50%;border:5px double var(--gold);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-head);font-weight:700;text-align:center;transform:rotate(-8deg);background:#fffaf0;line-height:1.05;padding:8px}
+.stamp.silver{border-color:var(--silver);color:var(--silver)} .stamp.bronze{border-color:var(--bronze);color:var(--bronze)}
+.cert{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;border:6px solid #e7d6a8;background:#fffcf2}
+.stamps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ministamp{width:78px;height:78px;border-radius:50%;border:3px dashed var(--hair);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-head);font-size:11.5px;font-weight:600;color:var(--muted);padding:4px;line-height:1.05}
+.ministamp.done{border:3px solid var(--forest);color:var(--forest);background:#f2f8f1;transform:rotate(-6deg)}
+.codebox{display:flex;gap:6px;justify-content:center}
+.codebox input{width:46px;height:54px;text-align:center;font-family:var(--f-head);font-size:26px;font-weight:700;text-transform:uppercase;padding:0}
+/* rush */
+.timer{font-family:var(--f-head);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.tbar{height:10px;border-radius:6px;background:#e2e8df;overflow:hidden}.tbar i{display:block;height:100%;background:var(--sunset);transition:width .25s linear}
+.deword{font-family:var(--f-head);font-size:clamp(28px,6vw,42px);font-weight:700;text-align:center;padding:10px 0}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.rgrid{grid-template-columns:1fr}}
+.rgrid .opt{border-radius:14px;padding:12px;font-size:18px}
+.opt.right{border-color:var(--good);background:var(--good-bg);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+/* popup */
+.popup{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1f2a24;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:30;max-width:92vw;text-align:center}
+.critter{position:absolute;cursor:pointer;z-index:5;background:none;border:0;padding:0}
+.mapwrap{position:relative}
+footer{text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+.teacherbar{background:#2b2140;color:#fff;border-radius:14px;padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.teacherbar button{border:0;border-radius:999px;padding:6px 12px;background:#fff;color:#2b2140;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="popup" id="popup" hidden></div>
+
+<script>
+/* ============================================================
+   CONTENT
+   ============================================================ */
+const STATIONS = [
+ { id:"farm", name:"Prairie Farm", place:"Iowa", topic:"Words: the landscape", color:"#c58a2a", x:120, y:505, letter:"R",
+   guide:"Hi, I’m Madison! Welcome to my farm in Iowa – a real flyover state. Let’s start with some landscape words.",
+   parts:[
+   {type:"match", title:"Words and meanings", inst:"Tap a word, then tap its meaning.", hint:"Look for key words: ‘land’ → farmland, ‘no hills’ → flat, ‘light in the dark’ → firefly.",
+    pairs:[["rural","in the countryside, not in a town"],["flat","without hills or mountains"],["farmland","land that is used for growing corn"],["landscape","what you see when you look at the land around you"],["endless","seeming to have no end"],["firefly","a small insect that makes light in the dark"]]},
+   {type:"mc", title:"Opposites", inst:"Choose the opposite (↔).", hint:"Majority = most people. Disadvantage has a little word in front: dis-.",
+    items:[["few ↔ …",["many","several","hardly"],0],["minority ↔ …",["majority","mostly","community"],0],["disadvantage ↔ …",["advantage","advertising","adventure"],0],["rural ↔ …",["urban","flat","wild"],0],["to go up ↔ …",["to go down","to grow up","to give up"],0]]}
+ ]},
+ { id:"lake", name:"Firefly Lake", place:"Iowa", topic:"Word families · e-mail phrases", color:"#2f8fc0", x:285, y:420, letter:"I",
+   guide:"In summer we swim in the lake and watch the fireflies at night. Can you build word families?",
+   parts:[
+   {type:"gap", title:"Word families", inst:"Write a word from the same family.", hint:"Typical endings: -al (adjective), -ion / -ery (noun), -er (person).",
+    items:[["nature → adjective:","natural"],["to educate → noun:","education"],["to vote → person:","voter"],["to deliver → noun:","delivery"],["region → adjective:","regional"],["to report → person:","reporter"]]},
+   {type:"match", title:"E-mail phrases (p. 41)", inst:"Match the English phrase with the German meaning.", hint:"‘Take care’ is what you say when somebody leaves: Mach’s gut.",
+    pairs:[["How’s it going?","Wie läuft’s?"],["Drop me a line sometime.","Schreib mir mal."],["Take care.","Mach’s gut."],["Bye for now.","Bis bald."],["I can’t wait!","Ich kann es kaum erwarten!"]]}
+ ]},
+ { id:"ranger", name:"Ranger Station", place:"Montana", topic:"G3 · comparison: forms", color:"#2e7d4f", x:440, y:478, letter:"C",
+   guide:"I’m Ranger Rosa. In my park the trees are taller, the lakes are colder and the trails are longer than anywhere else! Show me your comparison forms.",
+   parts:[
+   {type:"gap", title:"Comparative and superlative", inst:"Write the comparative and the superlative (with <i>the</i>).", hint:"Short words: -er / the -est. Long words: more / the most. good → better → the best, bad → worse → the worst.",
+    items:[["cold → comparative:","colder"],["cold → superlative:","the coldest"],["big → comparative:","bigger"],["big → superlative:","the biggest"],["beautiful → comparative:","more beautiful"],["beautiful → superlative:","the most beautiful"],["good → comparative:","better"],["good → superlative:","the best"],["bad → comparative:","worse"],["bad → superlative:","the worst"]]},
+   {type:"mc", title:"than or as?", inst:"Choose the missing word.", hint:"-er / more … → than. Same: as … as.",
+    items:[["The river is wider ___ the lake.",["than","as","then"],0],["This trail isn’t as long ___ the other one.",["as","than","like"],0],["A bear is stronger ___ a wolf.",["than","as","that"],0],["My backpack is as heavy ___ yours.",["as","than","so"],0],["Hiking is more fun ___ watching TV.",["than","as","then"],0]]}
+ ]},
+ { id:"lookout", name:"Mountain Lookout", place:"Rocky Mountains", topic:"G3 · comparing facts", color:"#2f6db5", x:565, y:330, letter:"G",
+   guide:"From the lookout you can see for miles. Look at the fact cards and compare!",
+   facts:`<div class="row" style="gap:10px">
+     <div class="card" style="padding:10px 14px;flex:1;min-width:160px"><b>Denali</b> (Alaska)<br>6,190 m</div>
+     <div class="card" style="padding:10px 14px;flex:1;min-width:160px"><b>Mount Whitney</b> (California)<br>4,421 m</div>
+     <div class="card" style="padding:10px 14px;flex:1;min-width:160px"><b>Mount Rainier</b> (Washington)<br>4,392 m</div></div>`,
+   parts:[
+   {type:"gap", title:"Three mountains", inst:"Use the adjective in brackets. Look at the fact cards.", hint:"Compare two → -er than. Compare all three → the -est. Not the same → not as … as.",
+    items:[["Denali is ___ than Mount Whitney. (high)","higher"],["Denali is ___ mountain of the three. (high)","the highest"],["Mount Rainier is ___ of the three. (low)","the lowest"],["Mount Rainier is ___ Mount Whitney. (not … high)","not as high as"]]},
+   {type:"mc", title:"Which sentence is correct?", inst:"Choose the correct sentence.", hint:"Never ‘more’ + ‘-er’ together, and never ‘as … than’.",
+    items:[["",["Alaska is bigger than Texas.","Alaska is more bigger than Texas.","Alaska is biggest than Texas."],0],["",["This is the easiest trail.","This is the most easy trail.","This is the easyest trail."],0],["",["Iowa is not as cold as Alaska.","Iowa is not as cold than Alaska.","Iowa is not so cold than Alaska."],0],["",["The weather was worse than yesterday.","The weather was badder than yesterday.","The weather was more bad than yesterday."],0]]}
+ ]},
+ { id:"post", name:"Trading Post", place:"Montana", topic:"G4 · word order", color:"#b3315a", x:705, y:430, letter:"E",
+   guide:"Welcome to the Trading Post! People buy souvenirs for their friends here. Put the words in the right order.",
+   parts:[
+   {type:"order", title:"Build the sentences", inst:"Tap the words in the right order. Tap a word in the answer to put it back.", hint:"Person first, then the thing – or the thing + to/for + person. Two pronouns: it to her.",
+    items:[[["Madison","gave","her brother","a map"],["Madison gave her brother a map"]],
+           [["Mum","bought","a souvenir","for me"],["Mum bought a souvenir for me"]],
+           [["The ranger","explained","the rules","to us"],["The ranger explained the rules to us"]],
+           [["I","sent","it","to him"],["I sent it to him"]],
+           [["Grandpa","told","us","a story"],["Grandpa told us a story"]]]}
+ ]},
+ { id:"husky", name:"Husky Camp", place:"Alaska", topic:"G4 · to or for?", color:"#6a4fa0", x:830, y:305, letter:"L",
+   guide:"Woof! I’m Nanook, a sled dog. Some verbs need <i>to</i>, some need <i>for</i>. Help me sort them!",
+   parts:[
+   {type:"sort", title:"to or for?", inst:"Tap a verb, then tap the right sign: … sth <b>to</b> sb or … sth <b>for</b> sb.", hint:"for: buy, cook, bake, get, make, fetch. Everything else here takes to.",
+    buckets:[["… to sb","#2f6db5"],["… for sb","#e8833a"]],
+    chips:[["give",0],["show",0],["explain",0],["send",0],["describe",0],["buy",1],["cook",1],["make",1],["bake",1],["get",1]]},
+   {type:"mc", title:"to, for or nothing?", inst:"Choose the missing word. “–” means you don’t need a word.", hint:"tell sb sth → no word. explain/describe always to.",
+    items:[["Can you lend your sled ___ me?",["to","for","–"],0],["We cooked dinner ___ the mushers.",["for","to","–"],0],["The guide told ___ us a funny story.",["–","to","for"],0],["Please describe the dog ___ the vet.",["to","for","–"],0],["I got a husky T-shirt ___ my sister.",["for","to","–"],0]]}
+ ]},
+ { id:"glacier", name:"Glacier Point", place:"Alaska", topic:"Mediation", color:"#1f7a8c", x:888, y:140, letter:"A",
+   guide:"Last stop! Your grandma is coming on the hike, but she doesn’t speak English. Read the sign and answer her questions.",
+   text:`<div class="sign-text"><h4>Silver Glacier Trail – visitor information</h4>
+   <p>Welcome to the Silver Glacier Trail! The trail is 3 miles long and takes about two hours. It starts at the visitor center and ends at a viewpoint right in front of the glacier.</p>
+   <p><b>Stay safe:</b> Please stay on the trail. The ice can break at any time, so never walk on the glacier and never go closer than 50 metres.</p>
+   <p><b>Wildlife:</b> Bears and moose live in this area. Make noise when you walk – talk, sing or clap your hands – so that the animals hear you before they see you. Never feed the animals.</p>
+   <p><b>What to bring:</b> The weather can change quickly. Bring a warm jacket, water and good shoes.</p>
+   <p><b>Ranger tours:</b> Free tours start at 10 a.m. and 2 p.m. every day from June to September. Dogs are welcome, but they must be on a lead.</p>
+   <p><b>A changing landscape:</b> The glacier gets smaller every year. A sign along the trail shows where the ice was in 1950 – more than one mile away from today’s ice!</p>
+   <p class="muted" style="font-size:14px;margin:0">on a lead = an der Leine · viewpoint = Aussichtspunkt</p></div>`,
+   parts:[
+   {type:"mc", title:"Oma fragt …", inst:"Wähle die richtige Antwort auf Deutsch.", hint:"Suche zuerst das Schlüsselwort im Text: tours, lead, noise, 1950 …",
+    items:[["Wie lange dauert die Wanderung?",["etwa zwei Stunden","etwa eine Stunde","drei Stunden"],0],
+           ["Dürfen wir auf den Gletscher gehen?",["Nein, wir müssen mindestens 50 m Abstand halten.","Ja, aber nur mit einem Ranger.","Ja, aber nur im Sommer."],0],
+           ["Warum sollen wir beim Wandern Lärm machen?",["Damit die Tiere uns hören, bevor sie uns sehen.","Damit andere Wanderer wissen, wo wir sind.","Weil es dort sehr ruhig ist."],0],
+           ["Wann gibt es kostenlose Führungen?",["Täglich um 10 und 14 Uhr, von Juni bis September.","Nur am Wochenende um 10 Uhr.","Das ganze Jahr um 14 Uhr."],0],
+           ["Darf unser Hund mit?",["Ja, aber an der Leine.","Nein, Hunde sind verboten.","Ja, ohne Leine."],0],
+           ["Was zeigt das Schild am Weg?",["Wo das Eis im Jahr 1950 war.","Wo die Bären leben.","Den höchsten Punkt des Weges."],0]]},
+   {type:"sort", title:"Was packt Oma ein?", inst:"Tippe auf einen Gegenstand und dann auf das richtige Schild.", hint:"Im Text steht: warm jacket, water, good shoes.",
+    buckets:[["Steht im Text – einpacken!","#1f8a4c"],["Steht nicht im Text","#7d8a94"]],
+    chips:[["warme Jacke",0],["Wasser",0],["gute Schuhe",0],["Badesachen",1],["Regenschirm",1],["Fernglas",1]]}
+ ]}
+];
+const CODE = "GLACIER";
+const RUSH = [["Landschaft","landscape"],["ländlich","rural"],["flach","flat"],["Ackerland","farmland"],["Minderheit","minority"],["Mehrheit","majority"],["Natur","nature"],["wild","wild"],
+["wenige","few"],["Rentier","reindeer"],["Recht","right"],["Religion","religion"],["Schnee","snow"],["Klischee","stereotype"],["endlos","endless"],["anbauen","to grow"],["Glühwürmchen","firefly"],
+["Nachteil","disadvantage"],["kaum","hardly"],["gebraucht","used"],["Führerschein","driver’s license"],["leihen","to lend"],["umarmen","to give sb a hug"],["liefern","to deliver"],["heiraten","to get married"],
+["wählen","to vote"],["Wildnis","the wild"],["Forschung","research"],["Tierwelt","wildlife"],["Wolf","wolf"],["Wald","forest"],["Gletscher","glacier"],["kneifen","to pinch"],["aktuell","current"],
+["Region","region"],["damit (so dass)","so that"],["steigen","to go up"],["Umwelt","environment"],["informieren","to educate"],["beschädigen","to damage"],["die Nase voll haben","to be fed up"],["aufregend","thrilling"],
+["Sonnenuntergang","sunset"],["zu Pferd","on horseback"],["Angst","fear"],["Überleben","survival"]];
+const CRITTERS = [
+ {who:"squirrel", say:"squirrel – Eichhörnchen"},{who:"moose", say:"moose – Elch (plural: moose!)"},{who:"wolf", say:"one wolf – two wolves"},
+ {who:"bear", say:"bear – Bär. Never feed the animals!"},{who:"firefly", say:"firefly – fireflies"},{who:"reindeer", say:"one reindeer – two reindeer"}];
+const RUSH_SEC = 60, PIN = "1917", MAXCRIT = 8;
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const KEY = "gwo-unit2-v1";
+const fresh = () => ({ nick:"", st:{}, crit:0, rush:0, code:false, last:-1 });
+let S;
+try{ if(/[?&]neu\b|[?&]new\b/.test(location.search)) localStorage.removeItem(KEY); }catch(e){}
+try{ S = JSON.parse(localStorage.getItem(KEY)||"null") || fresh(); }catch(e){ S = fresh(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+let TEACHER = false;
+const maxOf = st => st.parts.reduce((a,p)=>a+partLen(p),0);
+function partLen(p){ return p.type==="match"?p.pairs.length : p.type==="sort"?p.chips.length : p.items.length }
+const MAXST = STATIONS.reduce((a,s)=>a+maxOf(s),0);
+const done = id => !!S.st[id];
+const unlocked = i => TEACHER || i===0 || done(STATIONS[i-1].id);
+const total = () => Object.values(S.st).reduce((a,r)=>a+r.score,0) + S.crit + S.rush + (S.code?10:0);
+const stationPts = () => Object.values(S.st).reduce((a,r)=>a+r.score,0);
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = q => document.querySelector(q);
+const app = $("#app");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = t => String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = t => String(t).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,"");
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a };
+let popT; function pop(msg){ const p=$("#popup"); p.textContent=msg; p.hidden=false; clearTimeout(popT); popT=setTimeout(()=>p.hidden=true,2400) }
+function medal(score,max){ const r=score/max; return r>=.9?"gold":r>=.7?"silver":"bronze" }
+const MEDAL = {gold:"GOLD",silver:"SILVER",bronze:"BRONZE"};
+function view(v,arg){ window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}); ({start:renderStart,map:renderMap,station:renderStation,rush:renderRush,cert:renderCert,teacher:renderTeacher})[v](arg) }
+
+/* ============================================================
+   ART
+   ============================================================ */
+const BADGE = `<svg width="46" height="52" viewBox="0 0 46 52" aria-hidden="true"><path d="M23 2 L42 10 V26 Q42 42 23 50 Q4 42 4 26 V10 Z" fill="#7a5233" stroke="#3b2615" stroke-width="2"/>
+<path d="M23 8 L36 13.5 V26 Q36 37 23 43 Q10 37 10 26 V13.5 Z" fill="#f4b63f"/><path d="M14 33 L19 24 L23 29 L27 21 L33 33Z" fill="#2f6b4f"/><circle cx="29" cy="17" r="3" fill="#fff6c2"/></svg>`;
+function hiker(){ return `<g id="hiker"><ellipse cx="0" cy="22" rx="16" ry="5" fill="rgba(0,0,0,.2)"/>
+ <rect x="-15" y="-12" width="12" height="22" rx="4" fill="#e8833a" stroke="#3b2615" stroke-width="1.5"/>
+ <ellipse cx="2" cy="4" rx="14" ry="16" fill="#a0703f" stroke="#3b2615" stroke-width="1.5"/>
+ <ellipse cx="4" cy="-14" rx="13" ry="10" fill="#a0703f" stroke="#3b2615" stroke-width="1.5"/>
+ <ellipse cx="12" cy="-12" rx="6" ry="5" fill="#8a5e33"/><circle cx="6" cy="-17" r="1.8" fill="#222"/>
+ <circle cx="-4" cy="-23" r="3" fill="#8a5e33"/><path d="M-9 -22 Q4 -34 17 -22Z" fill="#2f6b4f" stroke="#3b2615" stroke-width="1.3"/>
+ <path d="M16 0 L22 22" stroke="#7a5233" stroke-width="3" stroke-linecap="round"/>
+ <rect x="-5" y="17" width="5" height="7" rx="2" fill="#5e3d24"/><rect x="5" y="17" width="5" height="7" rx="2" fill="#5e3d24"/></g>` }
+function trailD(){ const p=STATIONS.map(s=>[s.x,s.y]); let d=`M${p[0][0]},${p[0][1]}`;
+  for(let i=1;i<p.length;i++){ const [x0,y0]=p[i-1],[x1,y1]=p[i]; const mx=(x0+x1)/2, my=(y0+y1)/2 + (i%2?40:-40); d+=` Q${mx},${my} ${x1},${y1}` } return d }
+function legD(i){ const a=STATIONS[i],b=STATIONS[i+1]; const mx=(a.x+b.x)/2, my=(a.y+b.y)/2+((i+1)%2?40:-40); return `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}` }
+function tree(x,y,s=1){ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="0" width="4" height="10" fill="#5e3d24"/><path d="M0 -26 L12 -6 H6 L14 4 H-14 L-6 -6 H-12Z" fill="#2f6b4f"/></g>` }
+function mapSVG(){
+  const next = STATIONS.findIndex((s,i)=>!done(s.id));
+  let trees=""; [[40,330,1],[70,350,.8],[350,300,1],[385,320,.9],[420,300,1.1],[470,380,.8],[620,470,.9],[650,500,1],[760,520,.9],[600,240,.8],[690,260,1],[730,280,.9],[960,420,1],[930,450,.8],[180,380,.9],[520,560,.9],[380,560,1]].forEach(t=>trees+=tree(...t));
+  let marks="";
+  STATIONS.forEach((s,i)=>{ const lk=!unlocked(i), dn=done(s.id);
+    const lx = s.x>780 ? -34 : 34, anc = s.x>780 ? "end" : "start";
+    marks += `<g class="mk${lk?" locked":""}" data-i="${i}" transform="translate(${s.x} ${s.y})" tabindex="${lk?-1:0}" role="button" aria-label="Station ${i+1}: ${esc(s.name)}${lk?" (locked)":""}">
+      ${i===next&&!lk?`<circle class="pulse" r="26" fill="none" stroke="${s.color}" stroke-width="4"/>`:""}
+      <g class="disc"><rect x="-3" y="0" width="6" height="34" fill="#5e3d24"/><circle r="24" fill="${lk?"#a9b3ac":s.color}" stroke="#fff" stroke-width="4"/>
+      <text y="8" text-anchor="middle" font-size="22" fill="#fff">${dn?"✓":i+1}</text></g>
+      ${dn?`<g transform="translate(18 -18)"><circle r="11" fill="#f4b63f" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" fill="#4a3200">${S.st[s.id].letter}</text></g>`:""}
+      <text class="lbl" x="${lx}" y="-4" text-anchor="${anc}">${esc(s.name)}</text><text class="sublbl" x="${lx}" y="13" text-anchor="${anc}">${esc(s.topic)}</text></g>` });
+  let ffs=""; [[230,260],[320,360],[160,450],[260,500]].forEach(([x,y],k)=>ffs+=`<circle class="ff" cx="${x}" cy="${y}" r="3" fill="#fff27a" style="animation-delay:${k*.3}s"/>`);
+  return `<svg class="map" viewBox="0 0 1000 600" role="img" aria-label="Trail map: from the prairie in Iowa to a glacier in Alaska">
+   <defs><linearGradient id="sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bfe1f2"/><stop offset="1" stop-color="#f7e6c4"/></linearGradient></defs>
+   <rect width="1000" height="600" fill="url(#sk)"/>
+   <circle cx="150" cy="80" r="38" fill="#f4b63f" opacity=".9"/>
+   <g class="cloud" style="animation-duration:90s"><path d="M0 70 q0 -18 22 -18 q6 -16 28 -12 q16 -12 30 8 q20 0 20 22z" fill="#fff" opacity=".85"/></g>
+   <g class="cloud" style="animation-duration:130s;animation-delay:-60s"><path d="M0 130 q0 -14 18 -14 q5 -13 22 -10 q13 -10 24 6 q16 0 16 18z" fill="#fff" opacity=".7"/></g>
+   <path d="M420 300 L560 150 L640 230 L760 90 L860 190 L930 120 L1000 170 L1000 320 L420 320Z" fill="#8fa3b4"/>
+   <path d="M740 112 L760 90 L782 114 L770 110 L760 120 L750 110Z M912 138 L930 120 L948 140 L938 137 L930 146 L922 137Z M545 166 L560 150 L577 168 L568 165 L560 172 L552 165Z" fill="#fff"/>
+   <path d="M820 60 L1000 40 L1000 210 Q930 190 880 200 Q840 150 820 60Z" fill="#e6f4fb" stroke="#9fd0ea" stroke-width="2"/>
+   <path d="M850 90 L900 150 M900 70 L940 160 M960 60 L975 170" stroke="#b6dcee" stroke-width="3"/>
+   <path d="M0 330 Q250 290 500 330 Q750 370 1000 320 L1000 600 L0 600Z" fill="#a9cc7a"/>
+   <path d="M0 420 L330 380 L330 600 L0 600Z" fill="#d9c27a"/>
+   ${[0,1,2,3,4,5,6].map(k=>`<path d="M0 ${440+k*24} L330 ${400+k*30}" stroke="#c6a95a" stroke-width="3"/>`).join("")}
+   <g transform="translate(40 470)"><rect x="0" y="0" width="54" height="40" fill="#c0392b"/><path d="M-6 2 L27 -20 L60 2Z" fill="#8e2a20"/><rect x="20" y="16" width="14" height="24" fill="#fff"/><rect x="62" y="-8" width="16" height="48" rx="8" fill="#9aa6ad"/></g>
+   <ellipse cx="285" cy="390" rx="90" ry="34" fill="#5aa7cf" stroke="#3f8fb8" stroke-width="3"/>
+   <path d="M230 390 q10 -5 20 0 M290 380 q10 -5 20 0 M300 402 q10 -5 20 0" stroke="#e6f4fb" stroke-width="2.5" fill="none"/>
+   ${ffs}${trees}
+   <g transform="translate(440 440)"><rect x="-26" y="-14" width="52" height="30" fill="#7a5233"/><path d="M-32 -12 L0 -34 L32 -12Z" fill="#5e3d24"/><rect x="-6" y="0" width="12" height="16" fill="#3b2615"/></g>
+   <g transform="translate(705 395)"><rect x="-30" y="-10" width="60" height="28" fill="#b98a55"/><path d="M-36 -8 L0 -28 L36 -8Z" fill="#7a5233"/><rect x="-22" y="-2" width="44" height="8" fill="#fff7e6"/></g>
+   <path d="${trailD()}" fill="none" stroke="#fff7e6" stroke-width="14" stroke-linecap="round"/>
+   <path d="${trailD()}" fill="none" stroke="#7a5233" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+   ${STATIONS.slice(0,-1).map((_,i)=>`<path id="leg-${i}" d="${legD(i)}" fill="none" stroke="none"/>`).join("")}
+   ${marks}
+   <g id="hikerG" transform="translate(${STATIONS[0].x+4} ${STATIONS[0].y+56})">${hiker()}</g>
+  </svg>`;
+}
+function placeHiker(){ const g=$("#hikerG"); if(!g) return; const i=Math.max(0,S.last); const s=STATIONS[i]; g.setAttribute("transform",`translate(${s.x+4} ${s.y+56})`) }
+function walk(i, cb){ const p=document.getElementById("leg-"+i), g=$("#hikerG"); if(!p||!g){cb&&cb();return}
+  const L=p.getTotalLength(); if(reduced){ const e=p.getPointAtLength(L); g.setAttribute("transform",`translate(${e.x+4} ${e.y+56})`); cb&&cb(); return }
+  const t0=performance.now(), dur=2200;
+  (function f(now){ const t=Math.min(1,(now-t0)/dur), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, pt=p.getPointAtLength(L*e);
+    g.setAttribute("transform",`translate(${pt.x+4} ${pt.y+56 - Math.abs(Math.sin(t*28))*4})`); if(t<1) requestAnimationFrame(f); else cb&&cb() })(t0) }
+function critterSVG(w){
+  const C={squirrel:`<svg width="64" height="56" viewBox="0 0 64 56"><path d="M40 50 Q64 44 56 18 Q50 4 38 14 Q50 22 44 40Z" fill="#b5652a"/><ellipse cx="26" cy="38" rx="16" ry="14" fill="#c97a3a"/><circle cx="22" cy="20" r="10" fill="#c97a3a"/><path d="M16 12 l2 -8 l4 7z" fill="#c97a3a"/><circle cx="19" cy="19" r="2" fill="#222"/><ellipse cx="26" cy="42" rx="8" ry="6" fill="#f1d3b0"/></svg>`,
+   moose:`<svg width="80" height="64" viewBox="0 0 80 64"><ellipse cx="36" cy="40" rx="24" ry="13" fill="#6b4a2a"/><rect x="18" y="48" width="5" height="16" fill="#6b4a2a"/><rect x="48" y="48" width="5" height="16" fill="#6b4a2a"/><path d="M56 32 Q70 24 74 36 L66 42Z" fill="#6b4a2a"/><path d="M60 26 q-8 -14 4 -18 q2 8 6 4 q4 8 -4 14z M68 26 q8 -14 12 -6 q-6 4 -6 10z" fill="#c9a66b"/><circle cx="66" cy="32" r="1.8" fill="#222"/></svg>`,
+   wolf:`<svg width="76" height="58" viewBox="0 0 76 58"><ellipse cx="34" cy="34" rx="22" ry="11" fill="#7d8a94"/><rect x="18" y="40" width="5" height="16" fill="#7d8a94"/><rect x="44" y="40" width="5" height="16" fill="#7d8a94"/><path d="M52 28 L70 28 L62 38 L52 36Z" fill="#7d8a94"/><path d="M54 26 l3 -10 l4 10z M60 26 l4 -10 l3 10z" fill="#7d8a94"/><circle cx="60" cy="30" r="1.8" fill="#222"/><path d="M12 30 q-12 -6 -8 -16" stroke="#7d8a94" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+   bear:`<svg width="80" height="62" viewBox="0 0 80 62"><ellipse cx="38" cy="40" rx="26" ry="16" fill="#5a3a22"/><circle cx="62" cy="26" r="13" fill="#5a3a22"/><circle cx="56" cy="14" r="5" fill="#5a3a22"/><circle cx="68" cy="14" r="5" fill="#5a3a22"/><ellipse cx="68" cy="30" rx="6" ry="4" fill="#a37a52"/><circle cx="60" cy="23" r="1.8" fill="#222"/><circle cx="70" cy="28" r="2" fill="#222"/><rect x="18" y="50" width="8" height="12" rx="3" fill="#5a3a22"/><rect x="44" y="50" width="8" height="12" rx="3" fill="#5a3a22"/></svg>`,
+   firefly:`<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="34" r="16" fill="#fff27a" opacity=".55"/><ellipse cx="28" cy="30" rx="7" ry="10" fill="#3b2615"/><ellipse cx="28" cy="38" rx="6" ry="6" fill="#ffe14d"/><ellipse cx="19" cy="24" rx="8" ry="5" fill="#cfe8f4" opacity=".9"/><ellipse cx="37" cy="24" rx="8" ry="5" fill="#cfe8f4" opacity=".9"/></svg>`,
+   reindeer:`<svg width="76" height="64" viewBox="0 0 76 64"><ellipse cx="32" cy="42" rx="22" ry="11" fill="#9a6b3f"/><rect x="16" y="48" width="4" height="16" fill="#9a6b3f"/><rect x="42" y="48" width="4" height="16" fill="#9a6b3f"/><path d="M50 36 Q60 28 66 36 L58 44Z" fill="#9a6b3f"/><path d="M56 30 q-6 -12 -2 -22 M56 22 l-6 -4 M60 30 q4 -12 12 -18 M66 18 l4 4" stroke="#7a5233" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="65" cy="37" r="3" fill="#c0392b"/></svg>`};
+  return C[w] }
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+function topbar(){
+  const got = STATIONS.map(s=>S.st[s.id]?.letter||"");
+  return `<div class="bar"><div class="badge">${BADGE}<div><small>Trail points</small><span class="pts">${total()}</span></div></div>
+   <div class="muted" style="font-weight:700">${esc(S.nick)}</div>
+   <div class="letters" aria-label="Collected letters">${got.map(l=>`<span class="tile${l?" on":""}">${l||"?"}</span>`).join("")}</div></div>`;
+}
+function foot(){ return `<footer>Red Line 4 · Unit 2 “Into the great wide open” · 2nd Test practice</footer>` }
+
+function renderStart(){
+  app.innerHTML = `
+  <div class="hero">
+   <div class="sign"><div class="eb">Unit 2 · Trail quest · 2nd Test</div><h1>Into the Great Wide Open</h1>
+     <div style="font-size:17px;max-width:34em">Hike from Madison’s farm in Iowa through the Rocky Mountains to a glacier in Alaska. At every trail stop you practise something for your test – and collect points, stamps and a secret code word.</div></div>
+   <div class="card" style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+     <label for="nick" style="font-weight:800">Your hiker name</label>
+     <input type="text" id="nick" maxlength="16" autocomplete="off" spellcheck="false" placeholder="e.g. Lena" value="${esc(S.nick)}">
+     <button class="btn" id="go">${Object.keys(S.st).length?"Continue the trail":"Start the trail"}</button>
+     ${total()?`<span class="muted">You already have <b>${total()}</b> trail points.</span>`:""}
+   </div></div>
+  <div class="card"><h3 style="font-size:22px;margin-bottom:10px">How to get trail points</h3>
+   <div class="rules">
+     <div class="rule"><b>+1</b>for every answer that is right the first time you check.</div>
+     <div class="rule"><b>Hint −1</b>Each part has one hint. It helps – but it costs a point.</div>
+     <div class="rule"><b>Bonus</b>Tap animals on the map, play the Bear Alert word race and crack the code word.</div>
+   </div>
+   <p class="muted" style="margin:12px 0 0">7 trail stops: vocabulary, word families, G3 comparison, G4 verbs with two objects and mediation. At the end you become a <b>Junior Ranger</b> – gold, silver or bronze!</p></div>
+  ${foot()}`;
+  const go=()=>{ const v=$("#nick").value.trim(); if(v.length<2){ pop("Please type your name first."); $("#nick").focus(); return } S.nick=v; save(); view("map") };
+  $("#go").onclick=go; $("#nick").addEventListener("keydown",e=>{ if(e.key==="Enter") go() });
+}
+
+let critTimer=null;
+function renderMap(arg){
+  clearTimeout(critTimer);
+  const all = STATIONS.every(s=>done(s.id));
+  app.innerHTML = `${teacherBar()}${topbar()}
+  <div class="card mapcard"><div class="mapwrap" id="mapwrap">${mapSVG()}</div></div>
+  <div class="stops">${STATIONS.map((s,i)=>{ const r=S.st[s.id];
+    return `<button class="stop" data-i="${i}" ${unlocked(i)?"":"disabled"}><span class="n" style="background:${unlocked(i)?s.color:"#a9b3ac"}">${r?"✓":i+1}</span>
+      <span style="min-width:0"><span class="t">${esc(s.name)}</span><br><span class="s">${esc(s.topic)}</span></span>
+      <span class="sc">${r?`${r.score}/${maxOf(s)}`:unlocked(i)?"open":"locked"}</span></button>` }).join("")}</div>
+  <div class="bonusrow">
+    <button class="bonus" id="b-rush"><svg width="46" height="40" viewBox="0 0 80 62" aria-hidden="true">${critterSVG("bear").replace(/<\/?svg[^>]*>/g,"")}</svg><span><b>Bear Alert! word race</b><br>60 seconds, German → English. Best result: ${S.rush} pts</span></button>
+    <button class="bonus" id="b-cert" ${all?"":"disabled"}><svg width="40" height="46" viewBox="0 0 46 52" aria-hidden="true">${BADGE.replace(/<\/?svg[^>]*>/g,"")}</svg><span><b>Code word &amp; Junior Ranger</b><br>${all?"All stops done – get your certificate!":"Finish all 7 stops first."}</span></button>
+  </div>
+  <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:14px">Animals found on the map: ${S.crit}/${MAXCRIT} (+1 each)</span><button class="btn alt small" id="rename">Change name</button></div>
+  ${foot()}`;
+  app.querySelectorAll(".mk:not(.locked), .stop:not([disabled])").forEach(el=>{ const go=()=>view("station",+el.dataset.i); el.addEventListener("click",go); el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();go()} }) });
+  app.querySelectorAll(".mk.locked").forEach(el=>el.addEventListener("click",()=>pop("Finish the trail stop before this one first!")));
+  $("#b-rush").onclick=()=>view("rush"); const bc=$("#b-cert"); if(!bc.disabled) bc.onclick=()=>view("cert"); $("#rename").onclick=()=>view("start");
+  bindTeacher();
+  if(arg && arg.walkFrom!=null){ const i=arg.walkFrom; const s=STATIONS[i]; $("#hikerG").setAttribute("transform",`translate(${s.x+4} ${s.y+56})`);
+    if(i<STATIONS.length-1){ pop(`On the trail to ${STATIONS[i+1].name} …`); walk(i,()=>{ S.last=i+1; save() }) } }
+  else placeHiker();
+  scheduleCritter();
+}
+function scheduleCritter(){
+  if(S.crit>=MAXCRIT) return;
+  critTimer=setTimeout(()=>{
+    const w=$("#mapwrap"); if(!w) return;
+    const c=CRITTERS[Math.floor(Math.random()*CRITTERS.length)];
+    const b=document.createElement("button"); b.className="critter"+(reduced?"":" peek"); b.setAttribute("aria-label","An animal – tap it!");
+    b.innerHTML=critterSVG(c.who);
+    b.style.left=(8+Math.random()*80)+"%"; b.style.top=(38+Math.random()*44)+"%";
+    b.onclick=()=>{ S.crit=Math.min(MAXCRIT,S.crit+1); save(); b.remove(); pop(`+1 · ${c.say}`); const t=$(".pts"); if(t) t.textContent=total(); scheduleCritter() };
+    w.appendChild(b);
+    setTimeout(()=>{ if(b.isConnected){ b.remove(); scheduleCritter() } },6000);
+  }, 12000+Math.random()*14000);
+}
+
+/* ---------- station engine ---------- */
+let R=null;
+function renderStation(i){
+  clearTimeout(critTimer);
+  const st=STATIONS[i];
+  R={i, st, parts: st.parts.map(p=>({p, okSet:{}, tried:{}, score:0, hint:false, done:false, ans:{}, order:{}, sel:null, pairs:{}, place:{}}))};
+  app.innerHTML = `${teacherBar()}${topbar()}
+  <div class="shead" style="background:${st.color}"><div class="num" style="color:${st.color}">${i+1}</div>
+    <div><div class="eb">Trail stop ${i+1} of ${STATIONS.length} · ${esc(st.place)}</div><h2>${esc(st.name)}</h2><div>${esc(st.topic)}</div></div>
+    <div class="art">${critterSVG(["squirrel","firefly","bear","reindeer","moose","wolf","reindeer"][i])}</div></div>
+  <div class="guide"><svg width="70" height="80" viewBox="-30 -40 60 70" aria-hidden="true">${hiker()}</svg><div class="bub">${st.guide}</div></div>
+  ${st.facts||""}${st.text||""}
+  <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
+  <div class="row" style="justify-content:space-between"><button class="btn alt small" id="back">Back to map</button><span class="muted" id="stsum"></span></div>
+  ${foot()}`;
+  $("#back").onclick=()=>view("map");
+  const box=$("#parts");
+  R.parts.forEach((P,k)=>{ const d=document.createElement("div"); d.className="card part"; d.id="part-"+k; box.appendChild(d); drawPart(k) });
+  bindTeacher(); updSum();
+}
+function updSum(){ const s=R.parts.reduce((a,P)=>a+P.score,0), m=maxOf(R.st); $("#stsum").textContent=`This stop: ${s} / ${m}` }
+function drawPart(k){
+  const P=R.parts[k], p=P.p, el=$("#part-"+k);
+  let body="";
+  if(p.type==="mc"){
+    body=`<div class="items">${p.items.map((it,j)=>{ const [q,o,c]=it; P.order[j]=P.order[j]||shuffle(o.map((_,x)=>x));
+      return `<div class="item ${P.okSet[j]?"ok":(P.tried[j]&&!P.okSet[j]&&P.checked?"no":"")}" data-j="${j}">${q?`<div class="q">${j+1}. ${q}</div>`:`<div class="q">${j+1}.</div>`}
+        <div class="opts">${P.order[j].map(x=>`<button class="opt${P.ans[j]===x?" sel":""}" data-x="${x}" ${P.okSet[j]?"disabled":""}>${o[x]}</button>`).join("")}</div>
+        ${TEACHER?`<div class="sol">✓ ${o[c]}</div>`:""}</div>` }).join("")}</div>`;
+  } else if(p.type==="gap"){
+    body=`<div class="items">${p.items.map((it,j)=>{ const [q,a]=it;
+      const qq = q.includes("___") ? q.replace("___", `<input type="text" class="gap" id="g${k}-${j}" value="${esc(P.ans[j]||"")}" ${P.okSet[j]?"disabled":""} autocomplete="off" autocapitalize="off" spellcheck="false">`) : `${q} <input type="text" class="gap" id="g${k}-${j}" value="${esc(P.ans[j]||"")}" ${P.okSet[j]?"disabled":""} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+      return `<div class="item ${P.okSet[j]?"ok":(P.checked&&!P.okSet[j]?"no":"")}"><div class="q">${j+1}. ${qq}<span class="mark ${P.okSet[j]?"ok":"no"}">${P.okSet[j]?"✓":(P.checked?"✗":"")}</span></div>${TEACHER?`<div class="sol">✓ ${a}</div>`:""}</div>` }).join("")}</div>`;
+  } else if(p.type==="match"){
+    P.left=P.left||p.pairs.map((_,x)=>x); P.right=P.right||shuffle(p.pairs.map((_,x)=>x));
+    const cols=["#2f6db5","#e8833a","#2e7d4f","#b3315a","#6a4fa0","#1f7a8c","#c58a2a"];
+    const tagOf = r => { const l=Object.keys(P.pairs).find(L=>P.pairs[L]===r); return l==null?null:+l };
+    body=`<div class="match"><div style="display:flex;flex-direction:column;gap:10px">${P.left.map(l=>{ const r=P.pairs[l]; const st=P.okSet[l]?"ok":(P.checked&&r!=null&&!P.okSet[l]?"no":"");
+        return `<button class="mbtn ${P.sel===l?"sel":""} ${st}" data-l="${l}" ${P.okSet[l]?"disabled":""}><b>${p.pairs[l][0]}</b>${r!=null?`<span class="tag" style="background:${cols[l%cols.length]}">${l+1}</span>`:""}</button>` }).join("")}</div>
+      <div style="display:flex;flex-direction:column;gap:10px">${P.right.map(r=>{ const l=tagOf(r); const st=l!=null&&P.okSet[l]?"ok":"";
+        return `<button class="mbtn ${st}" data-r="${r}" ${l!=null&&P.okSet[l]?"disabled":""}>${p.pairs[r][1]}${l!=null?`<span class="tag" style="background:${cols[l%cols.length]}">${l+1}</span>`:""}</button>` }).join("")}</div></div>
+      ${TEACHER?`<div class="sol">✓ ${p.pairs.map(x=>x[0]+" = "+x[1]).join(" · ")}</div>`:""}`;
+  } else if(p.type==="order"){
+    body=`<div class="items">${p.items.map((it,j)=>{ const [words,acc]=it; P.pool=P.pool||{}; P.built=P.built||{};
+      if(!P.pool[j]) { P.pool[j]=shuffle(words.map((_,x)=>x)); P.built[j]=[] }
+      return `<div class="item ${P.okSet[j]?"ok":(P.checked&&!P.okSet[j]?"no":"")}" data-j="${j}"><div class="q">${j+1}. <span class="mark ${P.okSet[j]?"ok":"no"}">${P.okSet[j]?"✓":(P.checked?"✗":"")}</span></div>
+        <div class="answer">${P.built[j].map(x=>`<button class="wt" data-b="${x}" ${P.okSet[j]?"disabled":""}>${words[x]}</button>`).join("")||'<span class="muted" style="padding:8px">Tap the words below …</span>'}</div>
+        <div class="pool">${P.pool[j].filter(x=>!P.built[j].includes(x)).map(x=>`<button class="wt" data-p="${x}">${words[x]}</button>`).join("")}</div>
+        ${TEACHER?`<div class="sol">✓ ${acc[0]}.</div>`:""}</div>` }).join("")}</div>`;
+  } else if(p.type==="sort"){
+    P.chipOrder=P.chipOrder||shuffle(p.chips.map((_,x)=>x));
+    const free=P.chipOrder.filter(x=>P.place[x]==null);
+    body=`<div class="chips" style="display:flex;flex-wrap:wrap;gap:8px;min-height:40px">${free.map(x=>`<button class="chip ${P.sel===x?"sel":""}" data-c="${x}">${p.chips[x][0]}</button>`).join("")||'<span class="muted">All sorted – now check!</span>'}</div>
+      <div class="buckets">${p.buckets.map((b,bi)=>`<div class="bucket"><button class="bh" data-bk="${bi}" style="background:${b[1]}">${b[0]}</button><div class="chips">${P.chipOrder.filter(x=>P.place[x]===bi).map(x=>`<button class="chip ${P.okSet[x]?"ok":(P.checked?"no":"")} ${P.sel===x?"sel":""}" data-c="${x}" ${P.okSet[x]?"disabled":""}>${p.chips[x][0]}</button>`).join("")}</div></div>`).join("")}</div>
+      ${TEACHER?`<div class="sol">✓ ${p.buckets.map((b,bi)=>b[0]+": "+p.chips.filter(c=>c[1]===bi).map(c=>c[0]).join(", ")).join(" | ")}</div>`:""}`;
+  }
+  el.innerHTML = `<h3>${k+1}. ${p.title}<span class="pp">${P.score} / ${partLen(p)}</span></h3><div class="inst">${p.inst}</div>${body}
+   ${P.hint?`<div class="hint"><b>Hint:</b> ${p.hint}</div>`:""}
+   <div class="row" style="margin-top:12px">${P.done?`<span class="msg ok">Done! ✓</span>`:`<button class="btn small" data-act="check">Check</button><button class="btn alt small" data-act="hint" ${P.hint?"disabled":""}>Hint (−1)</button>`}<span class="msg" id="m${k}"></span></div>`;
+  bindPart(k);
+}
+function bindPart(k){
+  const P=R.parts[k], p=P.p, el=$("#part-"+k);
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const j=+b.closest(".item").dataset.j; P.ans[j]=+b.dataset.x; drawPart(k) });
+  el.querySelectorAll(".gap").forEach(inp=>{ const j=+inp.id.split("-")[1]; inp.oninput=()=>{ P.ans[j]=inp.value }; inp.onkeydown=e=>{ if(e.key==="Enter") check(k) } });
+  el.querySelectorAll(".mbtn[data-l]").forEach(b=>b.onclick=()=>{ P.sel=+b.dataset.l; drawPart(k) });
+  el.querySelectorAll(".mbtn[data-r]").forEach(b=>b.onclick=()=>{ if(P.sel==null){ pop("Tap a word on the left first."); return }
+     const r=+b.dataset.r; Object.keys(P.pairs).forEach(L=>{ if(P.pairs[L]===r && !P.okSet[L]) delete P.pairs[L] }); P.pairs[P.sel]=r; P.sel=null; drawPart(k) });
+  el.querySelectorAll(".wt[data-p]").forEach(b=>b.onclick=()=>{ const j=+b.closest(".item").dataset.j; P.built[j].push(+b.dataset.p); drawPart(k) });
+  el.querySelectorAll(".wt[data-b]").forEach(b=>b.onclick=()=>{ const j=+b.closest(".item").dataset.j; P.built[j]=P.built[j].filter(x=>x!==+b.dataset.b); drawPart(k) });
+  el.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{ const x=+b.dataset.c; P.sel = P.sel===x?null:x; drawPart(k) });
+  el.querySelectorAll(".bh").forEach(b=>b.onclick=()=>{ if(P.sel==null){ pop("Tap a card first, then the sign."); return } P.place[P.sel]=+b.dataset.bk; P.sel=null; drawPart(k) });
+  const c=el.querySelector('[data-act="check"]'); if(c) c.onclick=()=>check(k);
+  const h=el.querySelector('[data-act="hint"]'); if(h) h.onclick=()=>{ P.hint=true; drawPart(k) };
+}
+function check(k){
+  const P=R.parts[k], p=P.p; const n=partLen(p); let missing=false;
+  for(let j=0;j<n;j++){
+    if(P.okSet[j]) continue;
+    let ok=false, answered=true;
+    if(p.type==="mc"){ answered = P.ans[j]!=null; ok = P.ans[j]===p.items[j][2] }
+    else if(p.type==="gap"){ answered = (P.ans[j]||"").trim()!==""; ok = norm(P.ans[j]||"")===norm(p.items[j][1]) }
+    else if(p.type==="match"){ answered = P.pairs[j]!=null; ok = P.pairs[j]===j }
+    else if(p.type==="order"){ const w=p.items[j][0]; answered = P.built[j].length===w.length; ok = p.items[j][1].some(a=>norm(P.built[j].map(x=>w[x]).join(" "))===norm(a)) }
+    else if(p.type==="sort"){ answered = P.place[j]!=null; ok = P.place[j]===p.chips[j][1] }
+    if(!answered){ missing=true; continue }
+    if(ok){ P.okSet[j]=true; if(!P.tried[j]) P.score++ } else { P.tried[j]=true; if(p.type==="sort") delete P.place[j]; if(p.type==="match") delete P.pairs[j] }
+  }
+  P.checked=true;
+  const allOk=[...Array(n).keys()].every(j=>P.okSet[j]);
+  if(allOk){ if(P.hint && !P.hintPaid){ P.score=Math.max(0,P.score-1); P.hintPaid=true } P.done=true }
+  drawPart(k); updSum();
+  const m=$("#m"+k); if(m){ if(allOk){} else if(missing){ m.className="msg no"; m.textContent="Answer every question, then check again." } else { m.className="msg no"; m.textContent="Some answers are wrong (red). Try again!" } }
+  if(R.parts.every(x=>x.done)) finishStation();
+}
+function finishStation(){
+  const st=R.st, i=R.i; let score=R.parts.reduce((a,P)=>a+P.score,0); const max=maxOf(st);
+  const first=!S.st[st.id]; const prev=S.st[st.id]?.score||0;
+  if(first || score>prev) S.st[st.id]={score:Math.max(score,prev), letter:st.letter};
+  if(first) S.last=Math.max(S.last,i);
+  save();
+  const m=medal(score,max);
+  const fin=document.createElement("div"); fin.className="card"; fin.style.cssText="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px";
+  fin.innerHTML=`<div class="stamp ${m} ${reduced?"":"pop"}"><span style="font-size:15px">${esc(st.name.toUpperCase())}</span><span style="font-size:13px">${MEDAL[m]}</span></div>
+   <h2 style="font-size:28px">${score===max?"Perfect hike!":m==="gold"?"Great job!":"Well done!"}</h2>
+   <div style="font-size:19px"><b>${score}</b> of ${max} trail points · you found the letter <span class="tile on" style="display:inline-flex;vertical-align:middle">${st.letter}</span></div>
+   ${!first&&score<=prev?`<div class="muted">Your best result here is still ${prev}.</div>`:""}
+   <div class="row" style="justify-content:center">${i<STATIONS.length-1?`<button class="btn" id="nx">Hike on to ${esc(STATIONS[i+1].name)} →</button>`:`<button class="btn orange" id="nx">Get your Junior Ranger certificate</button>`}<button class="btn alt" id="again">Play again</button></div>`;
+  $("#parts").appendChild(fin); fin.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  const t=$(".pts"); if(t) t.textContent=total();
+  $("#nx").onclick=()=> i<STATIONS.length-1 ? (first? view("map",{walkFrom:i}) : view("station",i+1)) : view("cert");
+  $("#again").onclick=()=>view("station",i);
+}
+
+/* ---------- Bear Alert word race ---------- */
+let RU=null;
+function renderRush(){
+  clearTimeout(critTimer);
+  app.innerHTML = `${topbar()}
+  <div class="shead" style="background:#5a3a22"><div class="num" style="color:#5a3a22">!</div><div><div class="eb">Bonus · word race</div><h2>Bear Alert!</h2><div>A bear is coming – answer fast to get back to camp!</div></div><div class="art">${critterSVG("bear")}</div></div>
+  <div class="card" id="rbox"><p style="margin:0 0 6px;font-size:18px">You have <b>${RUSH_SEC} seconds</b>. Choose the English word for the German word. Words from p. 180–183.</p>
+   <p class="muted" style="margin:0 0 12px">+1 for every correct word · every 5 in a row: +2 bonus · only your best race counts (max. 20 points). Best: ${S.rush}</p>
+   <div class="row"><button class="btn orange" id="rgo">Start the race</button><button class="btn alt" id="rback">Map</button></div></div>${foot()}`;
+  $("#rgo").onclick=startRush; $("#rback").onclick=()=>view("map");
+}
+function startRush(){
+  RU={sc:0,streak:0,end:Date.now()+RUSH_SEC*1000,deck:shuffle(RUSH),p:0,miss:[]};
+  $("#rbox").innerHTML=`<div class="row" style="justify-content:space-between"><span class="timer" id="tm">${RUSH_SEC}</span><span class="badge">${BADGE}<span class="pts" id="rs">0</span></span></div>
+   <div class="tbar"><i id="tb" style="width:100%"></i></div><div class="deword" id="de"></div><div class="rgrid" id="rg"></div><div class="muted" id="rst" style="text-align:center;min-height:1.5em;margin-top:8px"></div>`;
+  rushQ();
+  RU.tick=setInterval(()=>{ const left=Math.max(0,RU.end-Date.now()); const tm=$("#tm"); if(!tm){clearInterval(RU.tick);return} tm.textContent=Math.ceil(left/1000); $("#tb").style.width=(left/(RUSH_SEC*10))+"%"; if(left<=0) endRush() },200);
+}
+function rushQ(){
+  if(RU.p>=RU.deck.length){ RU.deck=shuffle(RUSH); RU.p=0 }
+  const [de,en]=RU.deck[RU.p++]; const others=shuffle(RUSH.filter(x=>x[1]!==en)).slice(0,3).map(x=>x[1]); const opts=shuffle([en,...others]); RU.cur=en; RU.lock=false;
+  $("#de").textContent=de;
+  $("#rg").innerHTML=opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("");
+  $("#rg").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(RU.lock) return; RU.lock=true; const ok=b.textContent===RU.cur;
+    if(ok){ RU.sc++; RU.streak++; b.classList.add("right"); if(RU.streak%5===0){ RU.sc+=2; $("#rst").textContent=`${RU.streak} in a row! +2`} else $("#rst").textContent=RU.streak>1?`${RU.streak} in a row`:"" }
+    else { RU.streak=0; b.classList.add("wrong"); RU.miss.push([$("#de").textContent,RU.cur]); $("#rg").querySelectorAll(".opt").forEach(x=>{ if(x.textContent===RU.cur) x.classList.add("right") }); $("#rst").textContent="" }
+    $("#rs").textContent=RU.sc; setTimeout(()=>{ if(Date.now()<RU.end && $("#rg")) rushQ() }, ok?250:900);
+  });
+}
+function endRush(){
+  clearInterval(RU.tick); const capped=Math.min(20,RU.sc); const nb=capped>S.rush; if(nb){ S.rush=capped; save() }
+  const miss=[...new Map(RU.miss.map(m=>[m[1],m])).values()];
+  $("#rbox").innerHTML=`<h2 style="font-size:28px">Safe at camp! ${RU.sc} points</h2><p style="margin:6px 0">${nb?"<b>New best!</b>":"Your best race: "+S.rush} (counts max. 20)</p>
+   ${miss.length?`<div><b>Learn these words again:</b><ul>${miss.map(m=>`<li>${esc(m[0])} = <b>${esc(m[1])}</b></li>`).join("")}</ul></div>`:""}
+   <div class="row"><button class="btn orange" id="ragain">Race again</button><button class="btn alt" id="rback2">Map</button></div>`;
+  const t=$(".pts"); if(t) t.textContent=total();
+  $("#ragain").onclick=startRush; $("#rback2").onclick=()=>view("map");
+}
+
+/* ---------- code word + certificate ---------- */
+function renderCert(){
+  clearTimeout(critTimer);
+  const letters=STATIONS.map(s=>S.st[s.id]?.letter).filter(Boolean);
+  const pts=stationPts(), m=medal(pts,MAXST);
+  app.innerHTML = `${topbar()}
+  ${S.code?"":`<div class="card" style="text-align:center"><h2 style="font-size:26px">Crack the code word!</h2>
+    <p>Your letters: <b style="font-family:var(--f-head);font-size:22px;letter-spacing:.2em">${shuffle(letters).join(" ")}</b></p>
+    <p class="muted" style="margin-top:0">Put them in the right order. Tip: you saw it at the last trail stop – it’s made of ice. (+10 bonus points)</p>
+    <div class="codebox">${CODE.split("").map((_,i)=>`<input type="text" maxlength="1" id="c${i}" aria-label="Letter ${i+1}">`).join("")}</div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn orange" id="crack">Check the code</button></div><div class="msg" id="cm"></div></div>`}
+  <div class="card cert"><div class="eb" style="letter-spacing:.2em;font-weight:800;color:#7a5233;font-size:13px">INTO THE GREAT WIDE OPEN · UNIT 2</div>
+   <svg width="92" height="104" viewBox="0 0 46 52" aria-hidden="true">${BADGE.replace(/<\/?svg[^>]*>/g,"")}</svg>
+   <h2 style="font-size:34px">Junior Ranger</h2>
+   <div style="font-size:21px"><b>${esc(S.nick)}</b> hiked the whole trail!</div>
+   <div class="stamp ${m}"><span style="font-size:16px">${MEDAL[m]}</span><span style="font-size:12px">${pts}/${MAXST}</span></div>
+   <div style="font-size:18px">Trail stops: <b>${pts}</b> / ${MAXST} · Animals: <b>${S.crit}</b> · Bear Alert: <b>${S.rush}</b> · Code word: <b>${S.code?10:0}</b></div>
+   <div style="font-family:var(--f-head);font-size:28px">Total: ${total()} trail points</div>
+   <div class="stamps">${STATIONS.map(s=>`<div class="ministamp ${done(s.id)?"done":""}">${esc(s.name)}</div>`).join("")}</div>
+   <p class="muted" style="margin:0">Gold from 90 % · silver from 70 % of the trail-stop points. Take a screenshot and show it to your teacher!</p></div>
+  <div class="row"><button class="btn alt" id="cback">Back to map</button></div>${foot()}`;
+  $("#cback").onclick=()=>view("map");
+  const cr=$("#crack"); if(cr){ const ins=[...document.querySelectorAll(".codebox input")];
+    ins.forEach((inp,i)=>inp.addEventListener("input",()=>{ inp.value=inp.value.toUpperCase(); if(inp.value && ins[i+1]) ins[i+1].focus() }));
+    cr.onclick=()=>{ const w=ins.map(x=>x.value).join("").toUpperCase(); if(w===CODE){ S.code=true; save(); pop("GLACIER! +10 bonus points"); renderCert() } else { $("#cm").className="msg no"; $("#cm").textContent="Not yet – try another order!" } } }
+}
+
+/* ---------- teacher mode (?teacher, PIN 1917) ---------- */
+function teacherBar(){ return TEACHER?`<div class="teacherbar"><b>Teacher mode</b> · answers are shown in purple <button id="t-stamp">Stamp all stops</button><button id="t-reset">Reset this device</button><button id="t-off">Exit</button></div>`:"" }
+function bindTeacher(){
+  if(!TEACHER) return;
+  $("#t-stamp").onclick=()=>{ STATIONS.forEach((s,i)=>{ if(!S.st[s.id]) S.st[s.id]={score:0,letter:s.letter} }); S.last=STATIONS.length-1; save(); view("map") };
+  let armed=0; $("#t-reset").onclick=e=>{ if(Date.now()-armed>3000){ armed=Date.now(); e.target.textContent="Tap again to reset"; return } try{localStorage.removeItem(KEY)}catch(x){} S=fresh(); TEACHER=false; view("start") };
+  $("#t-off").onclick=()=>{ TEACHER=false; view(S.nick?"map":"start") };
+}
+function renderTeacher(){
+  app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto;text-align:center"><h2>Teacher mode</h2><p class="muted">Enter the PIN.</p>
+   <input type="text" id="pin" inputmode="numeric" maxlength="4" style="width:140px;text-align:center;font-size:26px"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="pok">Open</button><button class="btn alt" id="pno">Back</button></div><div class="msg no" id="pm"></div></div>`;
+  $("#pok").onclick=()=>{ if($("#pin").value===PIN){ TEACHER=true; if(!S.nick) S.nick="Teacher"; view("map") } else $("#pm").textContent="Wrong PIN." };
+  $("#pno").onclick=()=>view(S.nick?"map":"start");
+}
+
+/* ---------- boot ---------- */
+if(/[?&](teacher|lehrer)\b/.test(location.search)) renderTeacher();
+else view(S.nick?"map":"start");
+</script>
+</body>
+</html>
