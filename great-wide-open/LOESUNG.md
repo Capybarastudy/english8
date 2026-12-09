@@ -50,4 +50,4 @@ Eigener Text „Silver Glacier Trail“ (fiktiver Wanderweg, keine echten Parkre
 - Einpacken: warme Jacke, Wasser, gute Schuhe · nicht im Text: Badesachen, Regenschirm, Fernglas
 
 ### Bonus „Bear Alert!“
-46 Wörter aus WL S. 180–183 (Deutsch → Englisch, Auswahl aus 4). Nach dem Rennen werden die falschen Wörter zum Nachlernen angezeigt.
+Alle 73 Wörter aus WL S. 180 (into the great wide open) bis S. 183 (to damage), zufällig gezogen (Deutsch → Englisch, Auswahl aus 4). Nach dem Rennen werden die falschen Wörter zum Nachlernen angezeigt.
