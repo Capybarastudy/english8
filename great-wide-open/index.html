@@ -122,6 +122,17 @@ input[type=text]{font:inherit;font-size:19px;padding:10px 14px;border-radius:12p
 .mark.ok{color:var(--good)} .mark.no{color:var(--bad)}
 .sol{font-size:14px;color:var(--plum);font-weight:700;margin-top:4px}
 .hint{background:var(--hint-bg);border:2px solid #f0cf7c;border-radius:12px;padding:10px 14px;margin-top:10px}
+.say{display:flex;gap:10px;align-items:center;margin:10px 0 4px}
+.say .who{flex:0 0 auto;width:64px;display:flex;justify-content:center}.say .who svg{width:60px;height:auto}
+.say .who.pop{animation:hop .5s ease}
+.say .bub{flex:1;position:relative;border-radius:18px;padding:10px 14px;background:var(--hint-bg);border:2px solid #f0cf7c;font-size:16px}
+.say .bub:before{content:"";position:absolute;left:-11px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:#f0cf7c;border-left:0}
+.say.tip .bub{background:#eef7ee;border-color:#9fcfa6}.say.tip .bub:before{border-right-color:#9fcfa6}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.wt{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.wt.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg) scale(1.08);z-index:999;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.answer.over{border-color:var(--forest);background:#f2f8f1}
+.prompt{font-size:16px;color:var(--muted);margin:2px 0 6px}
 .msg{font-weight:700;margin-top:10px}
 .msg.ok{color:var(--good)} .msg.no{color:var(--bad)}
 /* match */
@@ -202,7 +213,7 @@ const STATIONS = [
  { id:"ranger", name:"Ranger Station", place:"Montana", topic:"G3 · comparison: forms", color:"#2e7d4f", x:440, y:478, letter:"C",
    guide:"I’m Ranger Rosa. In my park the trees are taller, the lakes are colder and the trails are longer than anywhere else! Show me your comparison forms.",
    parts:[
-   {type:"gap", title:"Comparative and superlative", inst:"Write the comparative and the superlative (with <i>the</i>).", hint:"Short words: -er / the -est. Long words: more / the most. good → better → the best, bad → worse → the worst.",
+   {type:"gap", title:"Comparative and superlative", inst:"Write the comparative and the superlative (with <i>the</i>).", tip:"Superlative? Don’t forget <b>the</b>! cold → colder → <b>the</b> coldest", hint:"Short words: -er / the -est. Long words: more / the most. good → better → the best, bad → worse → the worst.",
     items:[["cold → comparative:","colder"],["cold → superlative:","the coldest"],["big → comparative:","bigger"],["big → superlative:","the biggest"],["beautiful → comparative:","more beautiful"],["beautiful → superlative:","the most beautiful"],["good → comparative:","better"],["good → superlative:","the best"],["bad → comparative:","worse"],["bad → superlative:","the worst"]]},
    {type:"mc", title:"than or as?", inst:"Choose the missing word.", hint:"-er / more … → than. Same: as … as.",
     items:[["The river is wider ___ the lake.",["than","as","then"],0],["This trail isn’t as long ___ the other one.",["as","than","like"],0],["A bear is stronger ___ a wolf.",["than","as","that"],0],["My backpack is as heavy ___ yours.",["as","than","so"],0],["Hiking is more fun ___ watching TV.",["than","as","then"],0]]}
@@ -222,12 +233,21 @@ const STATIONS = [
  { id:"post", name:"Trading Post", place:"Montana", topic:"G4 · word order", color:"#b3315a", x:705, y:430, letter:"E",
    guide:"Welcome to the Trading Post! People buy souvenirs for their friends here. Put the words in the right order.",
    parts:[
-   {type:"order", title:"Build the sentences", inst:"Tap the words in the right order. Tap a word in the answer to put it back.", hint:"Person first, then the thing – or the thing + to/for + person. Two pronouns: it to her.",
+   {type:"order", title:"Build the sentences", inst:"Drag the words into the box – or tap them. Tap a word in the box to put it back.", hint:"Person first, then the thing – or the thing + to/for + person. Two pronouns: it to her.",
     items:[[["Madison","gave","her brother","a map"],["Madison gave her brother a map"]],
            [["Mum","bought","a souvenir","for me"],["Mum bought a souvenir for me"]],
            [["The ranger","explained","the rules","to us"],["The ranger explained the rules to us"]],
            [["I","sent","it","to him"],["I sent it to him"]],
-           [["Grandpa","told","us","a story"],["Grandpa told us a story"]]]}
+           [["Grandpa","told","us","a story"],["Grandpa told us a story"]],
+           [["The guide","showed","the tourists","the bison"],["The guide showed the tourists the bison"]],
+           [["Logan","made","a sandwich","for his sister"],["Logan made a sandwich for his sister"]],
+           [["Can you","give","it","to me?"],["Can you give it to me?"]]]},
+   {type:"order", title:"Say it another way", inst:"Build the same sentence with <b>to</b> or <b>for</b>.", tip:"Way A: give <b>sb</b> sth → Way B: give sth <b>to</b> sb · buy sth <b>for</b> sb", hint:"give, show, send → to · buy, cook → for. The thing comes right after the verb.",
+    items:[[["She","showed","her photos","to me"],["She showed her photos to me"],"She showed me her photos."],
+           [["Dad","cooked","pancakes","for us"],["Dad cooked pancakes for us"],"Dad cooked us pancakes."],
+           [["I","sent","a postcard","to my friend"],["I sent a postcard to my friend"],"I sent my friend a postcard."],
+           [["We","bought","a hat","for Grandma"],["We bought a hat for Grandma"],"We bought Grandma a hat."],
+           [["The ranger","gave","a badge","to the boy"],["The ranger gave a badge to the boy"],"The ranger gave the boy a badge."]]}
  ]},
  { id:"husky", name:"Husky Camp", place:"Alaska", topic:"G4 · to or for?", color:"#6a4fa0", x:830, y:305, letter:"L",
    guide:"Woof! I’m Nanook, a sled dog. Some verbs need <i>to</i>, some need <i>for</i>. Help me sort them!",
@@ -451,6 +471,7 @@ function scheduleCritter(){
 
 /* ---------- station engine ---------- */
 let R=null;
+const ANIMAL=["squirrel","firefly","bear","reindeer","moose","wolf","reindeer"];
 function renderStation(i){
   clearTimeout(critTimer);
   const st=STATIONS[i];
@@ -458,7 +479,7 @@ function renderStation(i){
   app.innerHTML = `${teacherBar()}${topbar()}
   <div class="shead" style="background:${st.color}"><div class="num" style="color:${st.color}">${i+1}</div>
     <div><div class="eb">Trail stop ${i+1} of ${STATIONS.length} · ${esc(st.place)}</div><h2>${esc(st.name)}</h2><div>${esc(st.topic)}</div></div>
-    <div class="art">${critterSVG(["squirrel","firefly","bear","reindeer","moose","wolf","reindeer"][i])}</div></div>
+    <div class="art">${critterSVG(ANIMAL[i])}</div></div>
   <div class="guide"><svg width="70" height="80" viewBox="-30 -40 60 70" aria-hidden="true">${hiker()}</svg><div class="bub">${st.guide}</div></div>
   ${st.facts||""}${st.text||""}
   <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
@@ -493,11 +514,11 @@ function drawPart(k){
         return `<button class="mbtn ${st}" data-r="${r}" ${l!=null&&P.okSet[l]?"disabled":""}>${p.pairs[r][1]}${l!=null?`<span class="tag" style="background:${cols[l%cols.length]}">${l+1}</span>`:""}</button>` }).join("")}</div></div>
       ${TEACHER?`<div class="sol">✓ ${p.pairs.map(x=>x[0]+" = "+x[1]).join(" · ")}</div>`:""}`;
   } else if(p.type==="order"){
-    body=`<div class="items">${p.items.map((it,j)=>{ const [words,acc]=it; P.pool=P.pool||{}; P.built=P.built||{};
+    body=`<div class="items">${p.items.map((it,j)=>{ const [words,acc,pr]=it; P.pool=P.pool||{}; P.built=P.built||{};
       if(!P.pool[j]) { P.pool[j]=shuffle(words.map((_,x)=>x)); P.built[j]=[] }
-      return `<div class="item ${P.okSet[j]?"ok":(P.checked&&!P.okSet[j]?"no":"")}" data-j="${j}"><div class="q">${j+1}. <span class="mark ${P.okSet[j]?"ok":"no"}">${P.okSet[j]?"✓":(P.checked?"✗":"")}</span></div>
-        <div class="answer">${P.built[j].map(x=>`<button class="wt" data-b="${x}" ${P.okSet[j]?"disabled":""}>${words[x]}</button>`).join("")||'<span class="muted" style="padding:8px">Tap the words below …</span>'}</div>
-        <div class="pool">${P.pool[j].filter(x=>!P.built[j].includes(x)).map(x=>`<button class="wt" data-p="${x}">${words[x]}</button>`).join("")}</div>
+      return `<div class="item ${P.okSet[j]?"ok":(P.checked&&!P.okSet[j]?"no":"")}" data-j="${j}"><div class="q">${j+1}. ${pr?`<span style="font-weight:600">${pr}</span>`:""} <span class="mark ${P.okSet[j]?"ok":"no"}">${P.okSet[j]?"✓":(P.checked?"✗":"")}</span></div>
+        <div class="answer">${P.built[j].map(x=>`<button class="wt" data-b="${x}" ${P.okSet[j]?"disabled":""}>${words[x]}</button>`).join("")||'<span class="muted" style="padding:8px">Drag or tap the words below …</span>'}</div>
+        <div class="pool">${P.pool[j].filter(x=>!P.built[j].includes(x)).map(x=>`<button class="wt" data-p="${x}" ${P.okSet[j]?"disabled":""}>${words[x]}</button>`).join("")}</div>
         ${TEACHER?`<div class="sol">✓ ${acc[0]}.</div>`:""}</div>` }).join("")}</div>`;
   } else if(p.type==="sort"){
     P.chipOrder=P.chipOrder||shuffle(p.chips.map((_,x)=>x));
@@ -506,8 +527,9 @@ function drawPart(k){
       <div class="buckets">${p.buckets.map((b,bi)=>`<div class="bucket"><button class="bh" data-bk="${bi}" style="background:${b[1]}">${b[0]}</button><div class="chips">${P.chipOrder.filter(x=>P.place[x]===bi).map(x=>`<button class="chip ${P.okSet[x]?"ok":(P.checked?"no":"")} ${P.sel===x?"sel":""}" data-c="${x}" ${P.okSet[x]?"disabled":""}>${p.chips[x][0]}</button>`).join("")}</div></div>`).join("")}</div>
       ${TEACHER?`<div class="sol">✓ ${p.buckets.map((b,bi)=>b[0]+": "+p.chips.filter(c=>c[1]===bi).map(c=>c[0]).join(", ")).join(" | ")}</div>`:""}`;
   }
-  el.innerHTML = `<h3>${k+1}. ${p.title}<span class="pp">${P.score} / ${partLen(p)}</span></h3><div class="inst">${p.inst}</div>${body}
-   ${P.hint?`<div class="hint"><b>Hint:</b> ${p.hint}</div>`:""}
+  el.innerHTML = `<h3>${k+1}. ${p.title}<span class="pp">${P.score} / ${partLen(p)}</span></h3><div class="inst">${p.inst}</div>
+   ${p.tip?`<div class="say tip"><div class="who">${critterSVG(ANIMAL[R.i])}</div><div class="bub"><b>Tip:</b> ${p.tip}</div></div>`:""}${body}
+   ${P.hint?`<div class="say"><div class="who ${reduced?"":"pop"}">${critterSVG(ANIMAL[R.i])}</div><div class="bub"><b>Hint:</b> ${p.hint}</div></div>`:""}
    <div class="row" style="margin-top:12px">${P.done?`<span class="msg ok">Done! ✓</span>`:`<button class="btn small" data-act="check">Check</button><button class="btn alt small" data-act="hint" ${P.hint?"disabled":""}>Hint (−1)</button>`}<span class="msg" id="m${k}"></span></div>`;
   bindPart(k);
 }
@@ -518,12 +540,36 @@ function bindPart(k){
   el.querySelectorAll(".mbtn[data-l]").forEach(b=>b.onclick=()=>{ P.sel=+b.dataset.l; drawPart(k) });
   el.querySelectorAll(".mbtn[data-r]").forEach(b=>b.onclick=()=>{ if(P.sel==null){ pop("Tap a word on the left first."); return }
      const r=+b.dataset.r; Object.keys(P.pairs).forEach(L=>{ if(P.pairs[L]===r && !P.okSet[L]) delete P.pairs[L] }); P.pairs[P.sel]=r; P.sel=null; drawPart(k) });
-  el.querySelectorAll(".wt[data-p]").forEach(b=>b.onclick=()=>{ const j=+b.closest(".item").dataset.j; P.built[j].push(+b.dataset.p); drawPart(k) });
-  el.querySelectorAll(".wt[data-b]").forEach(b=>b.onclick=()=>{ const j=+b.closest(".item").dataset.j; P.built[j]=P.built[j].filter(x=>x!==+b.dataset.b); drawPart(k) });
+  if(p.type==="order") enableDrag(k);
+  el.querySelectorAll(".wt[data-p]").forEach(b=>b.onclick=()=>{ if(Date.now()-(P.dragT||0)<400) return; const j=+b.closest(".item").dataset.j; P.built[j].push(+b.dataset.p); drawPart(k) });
+  el.querySelectorAll(".wt[data-b]").forEach(b=>b.onclick=()=>{ if(Date.now()-(P.dragT||0)<400) return; const j=+b.closest(".item").dataset.j; P.built[j]=P.built[j].filter(x=>x!==+b.dataset.b); drawPart(k) });
   el.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{ const x=+b.dataset.c; P.sel = P.sel===x?null:x; drawPart(k) });
   el.querySelectorAll(".bh").forEach(b=>b.onclick=()=>{ if(P.sel==null){ pop("Tap a card first, then the sign."); return } P.place[P.sel]=+b.dataset.bk; P.sel=null; drawPart(k) });
   const c=el.querySelector('[data-act="check"]'); if(c) c.onclick=()=>check(k);
   const h=el.querySelector('[data-act="hint"]'); if(h) h.onclick=()=>{ P.hint=true; drawPart(k) };
+}
+function enableDrag(k){
+  const P=R.parts[k], el=$("#part-"+k);
+  el.querySelectorAll(".wt").forEach(t=>t.addEventListener("pointerdown",ev=>{
+    const item=t.closest(".item"), j=+item.dataset.j; if(P.okSet[j]) return;
+    const x=t.dataset.p!=null?+t.dataset.p:+t.dataset.b, sx=ev.clientX, sy=ev.clientY; let ghost=null, over=null;
+    const mv=e=>{ if(!ghost){ if(Math.hypot(e.clientX-sx,e.clientY-sy)<6) return;
+        ghost=t.cloneNode(true); ghost.classList.add("ghost"); document.body.appendChild(ghost); t.style.opacity=".3" }
+      e.preventDefault(); ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px";
+      const a=document.elementFromPoint(e.clientX,e.clientY)?.closest(".answer"); const ok=a&&a.closest(".item")===item?a:null;
+      if(over!==ok){ over&&over.classList.remove("over"); ok&&ok.classList.add("over"); over=ok } };
+    const up=e=>{ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up); document.removeEventListener("pointercancel",up);
+      if(!ghost) return; ghost.remove(); P.dragT=Date.now();
+      const tg=document.elementFromPoint(e.clientX,e.clientY), inItem=tg&&tg.closest(".item")===item;
+      if(inItem && tg.closest(".answer")){
+        const tiles=[...item.querySelectorAll(".answer .wt[data-b]")].filter(n=>+n.dataset.b!==x);
+        let pos=tiles.length;
+        for(let q=0;q<tiles.length;q++){ const r=tiles[q].getBoundingClientRect(); if(e.clientY<r.top || (e.clientY<=r.bottom && e.clientX<r.left+r.width/2)){ pos=q; break } }
+        const arr=P.built[j].filter(y=>y!==x); arr.splice(pos,0,x); P.built[j]=arr;
+      } else if(inItem && tg.closest(".pool")){ P.built[j]=P.built[j].filter(y=>y!==x) }
+      drawPart(k) };
+    document.addEventListener("pointermove",mv,{passive:false}); document.addEventListener("pointerup",up); document.addEventListener("pointercancel",up);
+  }));
 }
 function check(k){
   const P=R.parts[k], p=P.p; const n=partLen(p); let missing=false;
