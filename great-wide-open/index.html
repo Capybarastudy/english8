@@ -82,6 +82,52 @@ input[type=text]{font:inherit;font-size:19px;padding:10px 14px;border-radius:12p
   .pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
   @keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}to{transform:rotate(-8deg);opacity:1}}
 }
+@media (prefers-reduced-motion:no-preference){
+  .m-spin{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+  .m-blade{animation:spin 3.2s linear infinite;transform-box:fill-box;transform-origin:center}
+  .m-wheel{animation:spin 1.2s linear infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .m-sway{animation:sway 3.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+  .m-drive{animation:drive 28s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes drive{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(220px) scaleX(1)}50%{transform:translateX(220px) scaleX(-1)}96%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+  .m-sled{animation:sled 16s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes sled{0%{transform:translateX(0) scaleX(1)}45%{transform:translateX(70px) scaleX(1)}50%{transform:translateX(70px) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+  .m-canoe{animation:canoe 14s ease-in-out infinite alternate}
+  @keyframes canoe{from{transform:translateX(0)}to{transform:translateX(105px)}}
+  .m-bob{animation:bob 2.4s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+  .m-graze{animation:graze 5s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 20%}
+  @keyframes graze{0%,40%{transform:rotate(0)}55%,85%{transform:rotate(22deg)}100%{transform:rotate(0)}}
+  .m-flap{animation:flap .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}
+  .m-circle{animation:spin 18s linear infinite}
+  .m-fall{animation:fall .8s linear infinite}
+  @keyframes fall{to{stroke-dashoffset:-28}}
+  .m-ripple{animation:ripple 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes ripple{from{transform:scale(.4);opacity:.9}to{transform:scale(1.6);opacity:0}}
+  .m-smoke{animation:smoke 4s ease-out infinite}
+  @keyframes smoke{from{transform:translate(0,0) scale(.5);opacity:.75}to{transform:translate(14px,-46px) scale(1.6);opacity:0}}
+  .m-flag{animation:flag 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}
+  @keyframes flag{from{transform:skewY(-6deg) scaleX(1)}to{transform:skewY(6deg) scaleX(.88)}}
+  .m-snow{animation:snow linear infinite}
+  @keyframes snow{from{transform:translate(0,-20px);opacity:0}15%{opacity:1}to{transform:translate(-18px,150px);opacity:0}}
+  .m-twinkle{animation:twinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes twinkle{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1);opacity:1}}
+  .m-float{animation:float 3s ease-in-out infinite alternate}
+  @keyframes float{from{transform:translate(0,0)}to{transform:translate(8px,-12px)}}
+  .m-fish{animation:fish 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes fish{0%,78%{transform:translate(0,14px) rotate(-40deg);opacity:0}82%{opacity:1}88%{transform:translate(12px,-12px) rotate(0)}94%{transform:translate(24px,10px) rotate(50deg);opacity:1}100%{transform:translate(26px,14px) rotate(50deg);opacity:0}}
+  .m-fire{animation:fire .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes fire{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+  .r-far{animation:par 26s linear infinite}.r-mid{animation:par 9s linear infinite}
+  @keyframes par{to{transform:translateX(-500px)}}
+  .r-run{animation:rbob .3s ease-in-out infinite alternate}
+  @keyframes rbob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+}
+.rscene{display:block;width:100%;height:auto}
+#rbear,#rhiker{transition:transform .45s linear}
+.rtag{font-family:var(--f-head);font-weight:700;font-size:20px;fill:#1f2a24;paint-order:stroke;stroke:#fff;stroke-width:5px}
 .stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .stop{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--hair);border-radius:16px;padding:10px 12px;color:var(--ink)}
 .stop[disabled]{opacity:.5;cursor:not-allowed}
@@ -324,7 +370,7 @@ const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.f
 let popT; function pop(msg){ const p=$("#popup"); p.textContent=msg; p.hidden=false; clearTimeout(popT); popT=setTimeout(()=>p.hidden=true,2400) }
 function medal(score,max){ const r=score/max; return r>=.9?"gold":r>=.7?"silver":"bronze" }
 const MEDAL = {gold:"GOLD",silver:"SILVER",bronze:"BRONZE"};
-function view(v,arg){ window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}); ({start:renderStart,map:renderMap,station:renderStation,rush:renderRush,cert:renderCert,teacher:renderTeacher})[v](arg) }
+function view(v,arg){ clearTimeout(VIS_T); if(RU&&RU.tick) clearInterval(RU.tick); window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}); ({start:renderStart,map:renderMap,station:renderStation,rush:renderRush,cert:renderCert,teacher:renderTeacher})[v](arg) }
 
 /* ============================================================
    ART
@@ -342,10 +388,59 @@ function hiker(){ return `<g id="hiker"><ellipse cx="0" cy="22" rx="16" ry="5" f
 function trailD(){ const p=STATIONS.map(s=>[s.x,s.y]); let d=`M${p[0][0]},${p[0][1]}`;
   for(let i=1;i<p.length;i++){ const [x0,y0]=p[i-1],[x1,y1]=p[i]; const mx=(x0+x1)/2, my=(y0+y1)/2 + (i%2?40:-40); d+=` Q${mx},${my} ${x1},${y1}` } return d }
 function legD(i){ const a=STATIONS[i],b=STATIONS[i+1]; const mx=(a.x+b.x)/2, my=(a.y+b.y)/2+((i+1)%2?40:-40); return `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}` }
-function tree(x,y,s=1){ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="0" width="4" height="10" fill="#5e3d24"/><path d="M0 -26 L12 -6 H6 L14 4 H-14 L-6 -6 H-12Z" fill="#2f6b4f"/></g>` }
+let treeN=0;
+function tree(x,y,s=1){ const k=treeN++; return `<g transform="translate(${x} ${y}) scale(${s})"><g class="m-sway" style="animation-delay:-${(k*0.7)%4}s"><rect x="-2" y="0" width="4" height="10" fill="#5e3d24"/><path d="M0 -26 L12 -6 H6 L14 4 H-14 L-6 -6 H-12Z" fill="${k%3?"#2f6b4f":"#3a7d58"}"/><path d="M0 -26 L12 -6 H6 L14 4 H0Z" fill="#24553e" opacity=".5"/></g></g>` }
+function fxBack(){
+  const rays=Array.from({length:12},(_,k)=>{ const a=k*Math.PI/6; return `<line x1="${Math.cos(a)*46}" y1="${Math.sin(a)*46}" x2="${Math.cos(a)*60}" y2="${Math.sin(a)*60}"/>` }).join("");
+  const birds=[0,1,2].map(k=>`<g transform="translate(${k*22} ${k%2?8:0})"><path class="m-flap" style="animation-delay:${k*.15}s" d="M0 0 q6 -7 12 0 q6 -7 12 0" stroke="#3b2615" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`).join("");
+  return `<g transform="translate(150 80)"><g class="m-spin" stroke="#f4b63f" stroke-width="4" stroke-linecap="round" opacity=".8">${rays}</g></g>
+   <g class="cloud" style="animation-duration:38s;animation-delay:-8s"><g transform="translate(0 48)">${birds}</g></g>
+   <g class="cloud" style="animation-duration:55s;animation-delay:-30s"><g transform="translate(0 150) scale(.7)">${birds}</g></g>
+   <g class="cloud" style="animation-duration:110s;animation-delay:-20s"><path d="M0 40 q0 -14 18 -14 q5 -13 22 -10 q13 -10 24 6 q16 0 16 18z" fill="#fff" opacity=".8"/></g>`;
+}
+function fxMid(){
+  let flakes=""; for(let k=0;k<16;k++){ const x=790+((k*53)%205), y=10+((k*97)%300); flakes+=`<circle class="m-snow" cx="${x}" cy="${y}" r="${k%3?2:2.8}" fill="#fff" style="animation-duration:${5+(k%5)}s;animation-delay:-${(k*0.9)%6}s"/>` }
+  const spark=[[960,82],[985,150],[846,78],[952,188]].map(([x,y],k)=>`<g transform="translate(${x} ${y})"><path class="m-twinkle" style="animation-delay:${k*.55}s" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z" fill="#fff"/></g>`).join("");
+  const eagle=`<g transform="translate(640 118)"><g class="m-circle"><g transform="translate(42 0) rotate(90)"><path d="M-20 0 Q-10 -9 0 -1 Q10 -9 20 0 Q10 -3 0 4 Q-10 -3 -20 0Z" fill="#4a3220"/><circle cx="0" cy="-3" r="3.2" fill="#fff"/></g></g></g>`;
+  return `${eagle}
+   <path d="M582 182 L582 284" stroke="#8fc9e6" stroke-width="9" stroke-linecap="round"/>
+   <path class="m-fall" d="M582 182 L582 284" stroke="#eaf6fc" stroke-width="4" stroke-dasharray="10 4" stroke-linecap="round"/>
+   <ellipse cx="582" cy="286" rx="14" ry="5" fill="#8fc9e6"/>
+   <g transform="translate(582 286)"><ellipse class="m-ripple" rx="12" ry="4" fill="none" stroke="#fff" stroke-width="1.5"/></g>
+   <path d="M730 352 Q800 330 880 322 Q940 318 1000 320 L1000 374 Q880 372 800 370 Q760 366 730 352Z" fill="#f4fafd" stroke="#dbeaf2" stroke-width="2"/>
+   <g transform="translate(905 352)"><g class="m-sled">
+     <path d="M-30 6 H6 q6 0 6 -6" stroke="#5e3d24" stroke-width="2.5" fill="none"/><rect x="-28" y="-8" width="22" height="12" rx="2" fill="#c0392b"/>
+     <path d="M-6 -2 H18" stroke="#3b2615" stroke-width="1.2"/>
+     <g transform="translate(14 -10) scale(.32)">${critterSVG("wolf").replace('<svg ','<g ').replace('</svg>','</g>').replace(/#7d8a94/g,"#b9c3ca")}</g>
+     <g transform="translate(-26 -22)"><circle r="5" fill="#a0703f"/><path d="M-5 -2 Q0 -10 5 -2Z" fill="#2f6b4f"/></g></g></g>
+   ${spark}${flakes}`;
+}
+function fxFront(){
+  const ff=[[230,260],[320,350],[160,445],[260,505],[210,330],[350,445],[130,380],[380,400]].map(([x,y],k)=>`<g class="m-float" style="animation-delay:-${k*.4}s"><circle class="ff" cx="${x}" cy="${y}" r="3.2" fill="#fff27a" style="animation-delay:${k*.3}s"/><circle cx="${x}" cy="${y}" r="7" fill="#fff27a" opacity=".25"/></g>`).join("");
+  const smoke=[0,1,2].map(k=>`<circle class="m-smoke" cx="452" cy="404" r="6" fill="#e4e4e4" style="animation-delay:${k*1.3}s"/>`).join("");
+  return `
+   <g transform="translate(150 445)"><path d="M-10 0 L0 -40 L10 0" stroke="#7a5233" stroke-width="3" fill="none"/><path d="M-6 -16 H6" stroke="#7a5233" stroke-width="2"/>
+     <g transform="translate(0 -40)"><g class="m-blade">${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0 0 L3 -18 L-3 -18Z" fill="#e9e2d0" stroke="#7a5233" stroke-width="1"/>`).join("")}<circle r="3" fill="#5e3d24"/></g></g>
+     <path d="M2 -40 L20 -38 L20 -42Z" fill="#c0392b"/></g>
+   <g transform="translate(40 578)"><g class="m-drive"><g transform="translate(-22 -20)">
+     <rect x="4" y="2" width="22" height="14" rx="2" fill="#2e8b57"/><rect x="18" y="-10" width="16" height="16" rx="2" fill="#2e8b57"/><rect x="21" y="-7" width="10" height="8" fill="#cfe8f4"/>
+     <rect x="0" y="-4" width="4" height="10" fill="#555"/>
+     <g transform="translate(30 18)"><g class="m-wheel"><circle r="9" fill="#333"/><path d="M-9 0 H9 M0 -9 V9" stroke="#f4b63f" stroke-width="2"/></g></g>
+     <g transform="translate(8 20)"><g class="m-wheel"><circle r="6" fill="#333"/><path d="M-6 0 H6 M0 -6 V6" stroke="#f4b63f" stroke-width="2"/></g></g></g></g></g>
+   ${[[548,578,1],[600,588,.85]].map(([x,y,sc])=>`<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="0" cy="-10" rx="18" ry="11" fill="#5a3a22"/><path d="M-10 -20 Q0 -26 8 -18 L8 -6 L-12 -6Z" fill="#4a2f1b"/><rect x="-12" y="-2" width="4" height="8" fill="#4a2f1b"/><rect x="8" y="-2" width="4" height="8" fill="#4a2f1b"/>
+     <g transform="translate(14 -14)"><g class="m-graze"><ellipse cx="6" cy="2" rx="8" ry="7" fill="#3b2615"/><path d="M4 -4 q-3 -4 1 -6 M10 -4 q3 -4 -1 -6" stroke="#e9e2d0" stroke-width="1.6" fill="none"/></g></g></g>`).join("")}
+   <g transform="translate(225 374)"><g class="m-canoe"><g class="m-bob"><path d="M-18 0 Q0 9 18 0 Z" fill="#c0392b"/><circle cx="-4" cy="-6" r="4" fill="#a0703f"/><path d="M-4 -2 L8 -12 M6 -12 L10 -8" stroke="#5e3d24" stroke-width="1.8"/></g></g></g>
+   ${[0,1].map(k=>`<g transform="translate(${255+k*60} ${398-k*10})"><ellipse class="m-ripple" style="animation-delay:${k*1.5}s" rx="14" ry="4" fill="none" stroke="#e6f4fb" stroke-width="2"/></g>`).join("")}
+   <g transform="translate(330 392)"><path class="m-fish" d="M0 0 q6 -5 12 0 q-6 5 -12 0 M12 0 l5 -4 l0 8z" fill="#e8833a"/></g>
+   ${smoke}
+   <rect x="447" y="402" width="9" height="14" fill="#5e3d24"/>
+   <path d="M738 400 V352" stroke="#5e3d24" stroke-width="2.5"/>
+   <g transform="translate(739 354)"><path class="m-flag" d="M0 0 H24 L20 7 L24 14 H0Z" fill="#e8833a"/></g>
+   ${ff}`;
+}
 function mapSVG(){
   const next = STATIONS.findIndex((s,i)=>!done(s.id));
-  let trees=""; [[40,330,1],[70,350,.8],[350,300,1],[385,320,.9],[420,300,1.1],[470,380,.8],[620,470,.9],[650,500,1],[760,520,.9],[600,240,.8],[690,260,1],[730,280,.9],[960,420,1],[930,450,.8],[180,380,.9],[520,560,.9],[380,560,1]].forEach(t=>trees+=tree(...t));
+  treeN=0; let trees=""; [[40,330,1],[70,350,.8],[20,360,.7],[350,300,1],[385,320,.9],[420,300,1.1],[470,380,.8],[500,360,.7],[620,470,.9],[650,500,1],[760,520,.9],[800,545,.8],[690,260,1],[730,280,.9],[655,285,.7],[960,420,1],[930,450,.8],[990,470,.7],[110,372,.9],[520,560,.9],[380,560,1],[460,590,.8],[700,580,.9],[860,600,.8]].forEach(t=>trees+=tree(...t));
   let marks="";
   STATIONS.forEach((s,i)=>{ const lk=!unlocked(i), dn=done(s.id);
     const lx = s.x>860 ? -34 : 34, anc = s.x>860 ? "end" : "start";
@@ -355,26 +450,29 @@ function mapSVG(){
       <text y="8" text-anchor="middle" font-size="22" fill="#fff">${dn?"✓":i+1}</text></g>
       ${dn?`<g transform="translate(18 -18)"><circle r="11" fill="#f4b63f" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" fill="#4a3200">${S.st[s.id].letter}</text></g>`:""}
       <text class="lbl" x="${lx}" y="-4" text-anchor="${anc}">${esc(s.name)}</text><text class="sublbl" x="${lx}" y="13" text-anchor="${anc}">${esc(s.topic)}</text></g>` });
-  let ffs=""; [[230,260],[320,360],[160,450],[260,500]].forEach(([x,y],k)=>ffs+=`<circle class="ff" cx="${x}" cy="${y}" r="3" fill="#fff27a" style="animation-delay:${k*.3}s"/>`);
   return `<svg class="map" viewBox="0 0 1000 600" role="img" aria-label="Trail map: from the prairie in Iowa to a glacier in Alaska">
    <defs><linearGradient id="sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bfe1f2"/><stop offset="1" stop-color="#f7e6c4"/></linearGradient></defs>
    <rect width="1000" height="600" fill="url(#sk)"/>
-   <circle cx="150" cy="80" r="38" fill="#f4b63f" opacity=".9"/>
+   ${fxBack()}<circle cx="150" cy="80" r="38" fill="#f4b63f" opacity=".9"/>
    <g class="cloud" style="animation-duration:90s"><path d="M0 70 q0 -18 22 -18 q6 -16 28 -12 q16 -12 30 8 q20 0 20 22z" fill="#fff" opacity=".85"/></g>
    <g class="cloud" style="animation-duration:130s;animation-delay:-60s"><path d="M0 130 q0 -14 18 -14 q5 -13 22 -10 q13 -10 24 6 q16 0 16 18z" fill="#fff" opacity=".7"/></g>
    <path d="M420 300 L560 150 L640 230 L760 90 L860 190 L930 120 L1000 170 L1000 320 L420 320Z" fill="#8fa3b4"/>
    <path d="M740 112 L760 90 L782 114 L770 110 L760 120 L750 110Z M912 138 L930 120 L948 140 L938 137 L930 146 L922 137Z M545 166 L560 150 L577 168 L568 165 L560 172 L552 165Z" fill="#fff"/>
    <path d="M820 60 L1000 40 L1000 210 Q930 190 880 200 Q840 150 820 60Z" fill="#e6f4fb" stroke="#9fd0ea" stroke-width="2"/>
    <path d="M850 90 L900 150 M900 70 L940 160 M960 60 L975 170" stroke="#b6dcee" stroke-width="3"/>
+   <path d="M420 320 L500 230 L590 300 L700 200 L800 290 L880 230 L1000 280 L1000 330 L420 330Z" fill="#7d93a6"/>
    <path d="M0 330 Q250 290 500 330 Q750 370 1000 320 L1000 600 L0 600Z" fill="#a9cc7a"/>
+   <path d="M0 470 Q200 430 420 470 Q700 520 1000 450 L1000 600 L0 600Z" fill="#9cc26c" opacity=".6"/>
+   ${fxMid()}
    <path d="M0 420 L330 380 L330 600 L0 600Z" fill="#d9c27a"/>
    ${[0,1,2,3,4,5,6].map(k=>`<path d="M0 ${440+k*24} L330 ${400+k*30}" stroke="#c6a95a" stroke-width="3"/>`).join("")}
    <g transform="translate(40 470)"><rect x="0" y="0" width="54" height="40" fill="#c0392b"/><path d="M-6 2 L27 -20 L60 2Z" fill="#8e2a20"/><rect x="20" y="16" width="14" height="24" fill="#fff"/><rect x="62" y="-8" width="16" height="48" rx="8" fill="#9aa6ad"/></g>
    <ellipse cx="285" cy="390" rx="90" ry="34" fill="#5aa7cf" stroke="#3f8fb8" stroke-width="3"/>
    <path d="M230 390 q10 -5 20 0 M290 380 q10 -5 20 0 M300 402 q10 -5 20 0" stroke="#e6f4fb" stroke-width="2.5" fill="none"/>
-   ${ffs}${trees}
+   ${trees}
    <g transform="translate(440 440)"><rect x="-26" y="-14" width="52" height="30" fill="#7a5233"/><path d="M-32 -12 L0 -34 L32 -12Z" fill="#5e3d24"/><rect x="-6" y="0" width="12" height="16" fill="#3b2615"/></g>
    <g transform="translate(705 395)"><rect x="-30" y="-10" width="60" height="28" fill="#b98a55"/><path d="M-36 -8 L0 -28 L36 -8Z" fill="#7a5233"/><rect x="-22" y="-2" width="44" height="8" fill="#fff7e6"/></g>
+   ${fxFront()}
    <path d="${trailD()}" fill="none" stroke="#fff7e6" stroke-width="14" stroke-linecap="round"/>
    <path d="${trailD()}" fill="none" stroke="#7a5233" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
    ${STATIONS.slice(0,-1).map((_,i)=>`<path id="leg-${i}" d="${legD(i)}" fill="none" stroke="none"/>`).join("")}
@@ -615,21 +713,79 @@ function finishStation(){
 
 /* ---------- Bear Alert word race ---------- */
 let RU=null;
+function rushScene(){
+  const peaks=[0,1,2,3].map(k=>`<path transform="translate(${k*500} 0)" d="M0 125 L70 70 L130 105 L220 45 L300 110 L380 60 L460 115 L500 125 L500 150 L0 150Z" fill="#a9b9c6"/><path transform="translate(${k*500} 0)" d="M206 56 L220 45 L234 58 L226 56 L220 62 L214 56Z M368 70 L380 60 L392 72 L380 68Z" fill="#fff"/>`).join("");
+  const trs=[0,1,2,3,4,5,6,7].map(k=>[30,140,190,330,420].map(x=>`<g transform="translate(${k*250+x*.5} 140) scale(${.9+(x%3)*.25})"><rect x="-2" y="0" width="4" height="8" fill="#5e3d24"/><path d="M0 -26 L12 -6 H6 L14 4 H-14 L-6 -6 H-12Z" fill="#2f6b4f"/></g>`).join("")).join("");
+  const bear=critterSVG("bear").replace('<svg ','<g ').replace('</svg>','</g>');
+  return `<svg class="rscene" viewBox="0 0 1000 190" aria-hidden="true">
+   <defs><linearGradient id="rsk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bfe1f2"/><stop offset="1" stop-color="#f7e6c4"/></linearGradient></defs>
+   <rect width="1000" height="190" fill="url(#rsk)"/><circle cx="880" cy="40" r="22" fill="#f4b63f"/>
+   <g class="r-far">${peaks}</g>
+   <rect y="146" width="1000" height="44" fill="#a9cc7a"/>
+   <g class="r-mid">${trs}</g>
+   <path d="M0 166 H1000" stroke="#e9d9b0" stroke-width="14"/>
+   <g transform="translate(930 128)"><path d="M-34 30 L0 -14 L34 30Z" fill="#e8833a" stroke="#a3531a" stroke-width="2"/><path d="M0 -14 L-8 30 H8Z" fill="#a3531a"/>
+     <g transform="translate(-52 30)"><path d="M-10 0 H10" stroke="#5e3d24" stroke-width="4"/><path class="m-fire" d="M-7 -2 Q0 -22 7 -2Z" fill="#f4b63f"/><path class="m-fire" style="animation-delay:.15s" d="M-4 -2 Q0 -14 4 -2Z" fill="#e8833a"/></g></g>
+   <g id="rvis"></g>
+   <g id="rbear" style="transform:translate(-40px,100px)"><g class="r-run" style="animation-duration:.24s">${bear}</g></g>
+   <g id="rhiker" style="transform:translate(180px,142px)"><g class="r-run">${hiker()}</g></g>
+   <text id="rmsg" class="rtag" x="500" y="40" text-anchor="middle" opacity="0"></text>
+  </svg>` }
+let VIS_T=null;
+const VISITORS=[
+  {w:"moose", tag:"moose", y:96, s:1, dir:-1, dur:7000, flip:true},
+  {w:"wolf", tag:"wolf", y:104, s:.9, dir:-1, dur:4200, flip:true},
+  {w:"reindeer", tag:"reindeer", y:94, s:.95, dir:1, dur:6000},
+  {w:"husky", tag:"husky", y:108, s:.8, dir:1, dur:3600},
+  {w:"squirrel", tag:"squirrel", y:110, s:.7, dir:0, dur:2600},
+  {w:"firefly", tag:"firefly", y:30, s:.8, dir:-1, dur:6000, flip:false},
+  {w:"eagle", tag:"wildlife", y:20, s:1, dir:1, dur:5000}];
+function visitorSVG(w){
+  if(w==="husky") return critterSVG("wolf").replace(/#7d8a94/g,"#c4ccd2").replace('<svg ','<g ').replace('</svg>','</g>');
+  if(w==="eagle") return `<g transform="translate(30 20)"><path d="M-30 0 Q-15 -14 0 -2 Q15 -14 30 0 Q15 -4 0 6 Q-15 -4 -30 0Z" fill="#4a3220"/><circle cx="0" cy="-3" r="5" fill="#fff"/><path d="M4 -3 l5 2 l-5 1z" fill="#f4b63f"/></g>`;
+  return critterSVG(w).replace('<svg ','<g ').replace('</svg>','</g>');
+}
+function spawnVisitor(){
+  const box=$("#rvis"); if(!box || !RU || Date.now()>RU.end) return;
+  const v=VISITORS[Math.floor(Math.random()*VISITORS.length)];
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  const flip=v.flip!==undefined?v.flip:v.dir<0;
+  g.innerHTML=`<g transform="${flip?"scale(-1 1) translate(-80 0)":""}">${visitorSVG(v.w)}</g><text class="rtag" x="40" y="-8" text-anchor="middle" style="font-size:18px">${v.tag}</text>`;
+  box.appendChild(g);
+  const ex=v.dir===0?(200+Math.random()*500):0;
+  const k = v.dir===0
+    ? [{transform:`translate(${ex}px,190px) scale(${v.s})`},{transform:`translate(${ex}px,${v.y}px) scale(${v.s})`,offset:.3},{transform:`translate(${ex}px,${v.y}px) scale(${v.s})`,offset:.75},{transform:`translate(${ex}px,190px) scale(${v.s})`}]
+    : v.dir<0 ? [{transform:`translate(1020px,${v.y}px) scale(${v.s})`},{transform:`translate(-120px,${v.y}px) scale(${v.s})`}]
+              : [{transform:`translate(-120px,${v.y}px) scale(${v.s})`},{transform:`translate(1020px,${v.y}px) scale(${v.s})`}];
+  const a=g.animate(k,{duration:v.dur,easing:v.dir===0?"ease-in-out":"linear"}); a.onfinish=()=>g.remove();
+  VIS_T=setTimeout(spawnVisitor, 4500+Math.random()*3500);
+}
+function rushMsg(t,col){ const m=$("#rmsg"); if(!m) return; m.textContent=t; m.style.fill=col||"#1f2a24";
+  if(!reduced) m.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none",offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:1400}); else { m.setAttribute("opacity",1); setTimeout(()=>m.setAttribute("opacity",0),1400) } }
+function rushPos(){
+  const hb=$("#rhiker"), bb=$("#rbear"); if(!hb||!bb||!RU) return;
+  const el=Math.min(1,(Date.now()-RU.t0)/(RUSH_SEC*1000));
+  const hx=180+el*620; RU.gap=Math.max(0,Math.min(1,RU.gap));
+  const bx=hx-(70+RU.gap*260);
+  hb.style.transform=`translate(${hx}px,142px)`; bb.style.transform=`translate(${bx}px,100px)`;
+}
 function renderRush(){
   clearTimeout(critTimer);
   app.innerHTML = `${topbar()}
-  <div class="shead" style="background:#5a3a22"><div class="num" style="color:#5a3a22">!</div><div><div class="eb">Bonus · word race</div><h2>Bear Alert!</h2><div>A bear is coming – answer fast to get back to camp!</div></div><div class="art">${critterSVG("bear")}</div></div>
+  <div class="card" style="padding:0;overflow:hidden">${rushScene()}</div>
+  <div class="shead" style="background:#5a3a22"><div class="num" style="color:#5a3a22">!</div><div><div class="eb">Bonus · word race</div><h2>Bear Alert!</h2><div>A bear is coming – answer fast to get back to camp!</div></div></div>
   <div class="card" id="rbox"><p style="margin:0 0 6px;font-size:18px">You have <b>${RUSH_SEC} seconds</b>. Choose the English word for the German word. Words from p. 180–183.</p>
    <p class="muted" style="margin:0 0 12px">+1 for every correct word · every 5 in a row: +2 bonus · only your best race counts (max. 20 points). Best: ${S.rush}</p>
    <div class="row"><button class="btn orange" id="rgo">Start the race</button><button class="btn alt" id="rback">Map</button></div></div>${foot()}`;
   $("#rgo").onclick=startRush; $("#rback").onclick=()=>view("map");
 }
 function startRush(){
-  RU={sc:0,streak:0,end:Date.now()+RUSH_SEC*1000,deck:shuffle(RUSH),p:0,miss:[]};
+  RU={sc:0,streak:0,end:Date.now()+RUSH_SEC*1000,t0:Date.now(),gap:.55,deck:shuffle(RUSH),p:0,miss:[]};
+  clearTimeout(VIS_T); if(!reduced) VIS_T=setTimeout(spawnVisitor,2500); rushPos(); rushMsg("Run to the camp!","#a3531a");
   $("#rbox").innerHTML=`<div class="row" style="justify-content:space-between"><span class="timer" id="tm">${RUSH_SEC}</span><span class="badge">${BADGE}<span class="pts" id="rs">0</span></span></div>
    <div class="tbar"><i id="tb" style="width:100%"></i></div><div class="deword" id="de"></div><div class="rgrid" id="rg"></div><div class="muted" id="rst" style="text-align:center;min-height:1.5em;margin-top:8px"></div>`;
   rushQ();
-  RU.tick=setInterval(()=>{ const left=Math.max(0,RU.end-Date.now()); const tm=$("#tm"); if(!tm){clearInterval(RU.tick);return} tm.textContent=Math.ceil(left/1000); $("#tb").style.width=(left/(RUSH_SEC*10))+"%"; if(left<=0) endRush() },200);
+  RU.tick=setInterval(()=>{ const left=Math.max(0,RU.end-Date.now()); const tm=$("#tm"); if(!tm){clearInterval(RU.tick);return} tm.textContent=Math.ceil(left/1000); $("#tb").style.width=(left/(RUSH_SEC*10))+"%"; RU.gap-=.004; rushPos(); if(RU.gap<=0.02 && !RU.grr){ RU.grr=1; rushMsg("GRRRR!","#b3315a"); setTimeout(()=>RU&&(RU.grr=0),1600) } if(left<=0) endRush() },200);
 }
 function rushQ(){
   if(RU.p>=RU.deck.length){ RU.deck=shuffle(RUSH); RU.p=0 }
@@ -638,13 +794,15 @@ function rushQ(){
   $("#rg").innerHTML=opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("");
   $("#rg").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     if(RU.lock) return; RU.lock=true; const ok=b.textContent===RU.cur;
-    if(ok){ RU.sc++; RU.streak++; b.classList.add("right"); if(RU.streak%5===0){ RU.sc+=2; $("#rst").textContent=`${RU.streak} in a row! +2`} else $("#rst").textContent=RU.streak>1?`${RU.streak} in a row`:"" }
-    else { RU.streak=0; b.classList.add("wrong"); RU.miss.push([$("#de").textContent,RU.cur]); $("#rg").querySelectorAll(".opt").forEach(x=>{ if(x.textContent===RU.cur) x.classList.add("right") }); $("#rst").textContent="" }
-    $("#rs").textContent=RU.sc; setTimeout(()=>{ if(Date.now()<RU.end && $("#rg")) rushQ() }, ok?250:900);
+    if(ok){ RU.sc++; RU.streak++; RU.gap+=.09; b.classList.add("right"); if(RU.streak%5===0){ RU.sc+=2; RU.gap+=.25; $("#rst").textContent=`${RU.streak} in a row! +2`; rushMsg("The bear slips! +2","#2e7d4f"); const br=$("#rbear > g"); if(br&&!reduced) br.animate([{transform:"rotate(0)"},{transform:"rotate(-25deg) translateY(10px)"},{transform:"rotate(0)"}],{duration:700,composite:"add"}) } else $("#rst").textContent=RU.streak>1?`${RU.streak} in a row`:"" }
+    else { RU.streak=0; RU.gap-=.2; rushMsg("Watch out!","#b3315a"); b.classList.add("wrong"); RU.miss.push([$("#de").textContent,RU.cur]); $("#rg").querySelectorAll(".opt").forEach(x=>{ if(x.textContent===RU.cur) x.classList.add("right") }); $("#rst").textContent="" }
+    rushPos(); $("#rs").textContent=RU.sc; setTimeout(()=>{ if(Date.now()<RU.end && $("#rg")) rushQ() }, ok?250:900);
   });
 }
 function endRush(){
-  clearInterval(RU.tick); const capped=Math.min(20,RU.sc); const nb=capped>S.rush; if(nb){ S.rush=capped; save() }
+  clearInterval(RU.tick); clearTimeout(VIS_T);
+  { const hb=$("#rhiker"), bb=$("#rbear"); if(hb){ hb.style.transition="transform 1.2s ease-in"; hb.style.transform="translate(880px,142px)" } if(bb){ bb.style.transition="transform 1.6s ease-in"; bb.style.transform="translate(-200px,100px)" } rushMsg("Safe at camp!","#2e7d4f") }
+  const capped=Math.min(20,RU.sc); const nb=capped>S.rush; if(nb){ S.rush=capped; save() }
   const miss=[...new Map(RU.miss.map(m=>[m[1],m])).values()];
   $("#rbox").innerHTML=`<h2 style="font-size:28px">Safe at camp! ${RU.sc} points</h2><p style="margin:6px 0">${nb?"<b>New best!</b>":"Your best race: "+S.rush} (counts max. 20)</p>
    ${miss.length?`<div><b>Learn these words again:</b><ul>${miss.map(m=>`<li>${esc(m[0])} = <b>${esc(m[1])}</b></li>`).join("")}</ul></div>`:""}
