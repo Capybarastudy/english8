@@ -469,7 +469,8 @@ function renderStation(i){
   R.parts.forEach((P,k)=>{ const d=document.createElement("div"); d.className="card part"; d.id="part-"+k; box.appendChild(d); drawPart(k) });
   bindTeacher(); updSum();
 }
-function updSum(){ const s=R.parts.reduce((a,P)=>a+P.score,0), m=maxOf(R.st); $("#stsum").textContent=`This stop: ${s} / ${m}` }
+function updSum(){ const s=R.parts.reduce((a,P)=>a+P.score,0), m=maxOf(R.st), d=R.parts.filter(P=>P.done).length, n=R.parts.length;
+  $("#stsum").innerHTML=`This stop: ${s} / ${m} · Parts done: <b>${d} / ${n}</b>${d<n?` – finish every part (green “Done! ✓”) to hike on.`:""}` }
 function drawPart(k){
   const P=R.parts[k], p=P.p, el=$("#part-"+k);
   let body="";
@@ -486,9 +487,9 @@ function drawPart(k){
     P.left=P.left||p.pairs.map((_,x)=>x); P.right=P.right||shuffle(p.pairs.map((_,x)=>x));
     const cols=["#2f6db5","#e8833a","#2e7d4f","#b3315a","#6a4fa0","#1f7a8c","#c58a2a"];
     const tagOf = r => { const l=Object.keys(P.pairs).find(L=>P.pairs[L]===r); return l==null?null:+l };
-    body=`<div class="match"><div style="display:flex;flex-direction:column;gap:10px">${P.left.map(l=>{ const r=P.pairs[l]; const st=P.okSet[l]?"ok":(P.checked&&r!=null&&!P.okSet[l]?"no":"");
+    body=`<div class="match"><div style="display:flex;flex-direction:column;gap:10px">${P.left.map(l=>{ const r=P.pairs[l]; const st=P.okSet[l]?"ok":(P.checked&&P.tried[l]&&r!=null&&!P.okSet[l]?"no":"");
         return `<button class="mbtn ${P.sel===l?"sel":""} ${st}" data-l="${l}" ${P.okSet[l]?"disabled":""}><b>${p.pairs[l][0]}</b>${r!=null?`<span class="tag" style="background:${cols[l%cols.length]}">${l+1}</span>`:""}</button>` }).join("")}</div>
-      <div style="display:flex;flex-direction:column;gap:10px">${P.right.map(r=>{ const l=tagOf(r); const st=l!=null&&P.okSet[l]?"ok":"";
+      <div style="display:flex;flex-direction:column;gap:10px">${P.right.map(r=>{ const l=tagOf(r); const st=l!=null&&P.okSet[l]?"ok":(l!=null&&P.checked&&P.tried[l]&&P.pairs[l]!==l?"no":"");
         return `<button class="mbtn ${st}" data-r="${r}" ${l!=null&&P.okSet[l]?"disabled":""}>${p.pairs[r][1]}${l!=null?`<span class="tag" style="background:${cols[l%cols.length]}">${l+1}</span>`:""}</button>` }).join("")}</div></div>
       ${TEACHER?`<div class="sol">✓ ${p.pairs.map(x=>x[0]+" = "+x[1]).join(" · ")}</div>`:""}`;
   } else if(p.type==="order"){
@@ -535,13 +536,15 @@ function check(k){
     else if(p.type==="order"){ const w=p.items[j][0]; answered = P.built[j].length===w.length; ok = p.items[j][1].some(a=>norm(P.built[j].map(x=>w[x]).join(" "))===norm(a)) }
     else if(p.type==="sort"){ answered = P.place[j]!=null; ok = P.place[j]===p.chips[j][1] }
     if(!answered){ missing=true; continue }
-    if(ok){ P.okSet[j]=true; if(!P.tried[j]) P.score++ } else { P.tried[j]=true; if(p.type==="sort") delete P.place[j]; if(p.type==="match") delete P.pairs[j] }
+    if(ok){ P.okSet[j]=true; if(!P.tried[j]) P.score++ } else { P.tried[j]=true; if(p.type==="sort") delete P.place[j] }
   }
   P.checked=true;
   const allOk=[...Array(n).keys()].every(j=>P.okSet[j]);
   if(allOk){ if(P.hint && !P.hintPaid){ P.score=Math.max(0,P.score-1); P.hintPaid=true } P.done=true }
   drawPart(k); updSum();
-  const m=$("#m"+k); if(m){ if(allOk){} else if(missing){ m.className="msg no"; m.textContent="Answer every question, then check again." } else { m.className="msg no"; m.textContent="Some answers are wrong (red). Try again!" } }
+  const m=$("#m"+k); if(m){ if(allOk){} else if(missing){ m.className="msg no"; m.textContent="Answer every question, then check again." } else { m.className="msg no"; m.textContent="Some answers are wrong (red). Change them and tap Check again!" } }
+  if(!allOk){ const bad=$("#part-"+k+" .no"); if(bad) bad.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}) }
+  else if(!R.parts.every(x=>x.done)){ const nk=R.parts.findIndex(x=>!x.done); pop(`Part ${k+1} done! Now part ${nk+1}.`); const ne=$("#part-"+nk); if(ne) ne.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}) }
   if(R.parts.every(x=>x.done)) finishStation();
 }
 function finishStation(){
