@@ -327,7 +327,7 @@ function mapSVG(){
   let trees=""; [[40,330,1],[70,350,.8],[350,300,1],[385,320,.9],[420,300,1.1],[470,380,.8],[620,470,.9],[650,500,1],[760,520,.9],[600,240,.8],[690,260,1],[730,280,.9],[960,420,1],[930,450,.8],[180,380,.9],[520,560,.9],[380,560,1]].forEach(t=>trees+=tree(...t));
   let marks="";
   STATIONS.forEach((s,i)=>{ const lk=!unlocked(i), dn=done(s.id);
-    const lx = s.x>780 ? -34 : 34, anc = s.x>780 ? "end" : "start";
+    const lx = s.x>860 ? -34 : 34, anc = s.x>860 ? "end" : "start";
     marks += `<g class="mk${lk?" locked":""}" data-i="${i}" transform="translate(${s.x} ${s.y})" tabindex="${lk?-1:0}" role="button" aria-label="Station ${i+1}: ${esc(s.name)}${lk?" (locked)":""}">
       ${i===next&&!lk?`<circle class="pulse" r="26" fill="none" stroke="${s.color}" stroke-width="4"/>`:""}
       <g class="disc"><rect x="-3" y="0" width="6" height="34" fill="#5e3d24"/><circle r="24" fill="${lk?"#a9b3ac":s.color}" stroke="#fff" stroke-width="4"/>
