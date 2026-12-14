@@ -16,5 +16,4 @@ Digitale Spiele und Lernpfade für Englisch Klasse 8 (Realschule Bayern, Red Lin
 | Pen Pal Mission | Topic 1 (S. 40–43) | `pen-pal-mission/` |
 | Into the Great Wide Open | Lernpfad zum 2nd Test (S. 38–47) | `great-wide-open/` |
 
-Lösungen und Hinweise für die Lehrkraft: `LOESUNG.md` im jeweiligen Ordner (nicht an die Klasse geben).
 Lehrkraft-Modus: Spieladresse + `?lehrer`, Spielstand zurücksetzen: `?neu` (wo vorhanden).
